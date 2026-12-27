@@ -2,10 +2,11 @@
 
 For each significant module: why enterprises use the approach, when not to, the trade-offs, and what to watch for at scale.
 
-## Bundled practice site (`PracticeSite`, `practice-site/`)
+## Live practice sites and their local copies (`PracticeSites`, `PracticeSite`, `practice-site/`)
 
-- **Why:** hermetic tests. No dependency on public demo sites that go down, change markup or block CI. Companies do the same with test environments, mock servers and seeded data.
-- **When not to:** end-to-end checks of the real product. Keep a small live suite (here `@ui`) for that.
+- **Why:** since December 2026 the lessons open public practice pages (the-internet, Selenium's own test pages) by default, so learners work with real pages, and the local copies of those pages keep fast CI hermetic: no dependency on public sites that go down, change markup or block CI. Companies do the same with test environments, mock servers and seeded data, plus a smaller suite against the real thing.
+- **When not to:** the local copies are not end-to-end checks; the "Live sites" CI job runs every browser scenario on its real site for that, on pull requests and weekly.
+- **Watch for:** a copy that drifts from its live page. Each feature names its live page, and the live job fails when the live page changes, which is the signal to update the copy.
 - **Advantages:** fast, deterministic, offline, safe to run on every pull request.
 - **Disadvantages:** simpler than real applications; must be kept in step with what the lessons teach.
 - **Scalability and maintainability:** static files, no server code beyond the JDK's `SimpleFileServer`.

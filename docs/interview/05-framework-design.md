@@ -4,7 +4,7 @@ Covers roadmap steps 17, 18 and 24. Read with `BasePage`, `TestContext`, `Driver
 
 ## Beginner
 
-1. **What is the Page Object Model?** One class per page or component that hides locators and exposes user-level methods (`directory.selectJobTitle(...).search()`). Tests read like the user's journey and locator changes stay in one place.
+1. **What is the Page Object Model?** One class per page or component that hides locators and exposes user-level methods (`registration.text(...).dropdown(...).submit()`). Tests read like the user's journey and locator changes stay in one place.
 2. **What is `BasePage` for?** Shared behaviour every page needs: explicit waits, clicking, typing, selecting, optional highlighting.
 3. **Why does each page object take `WebDriver` in its constructor?** Dependency injection. The page does not reach for a global driver, so it works in parallel threads and is easy to test.
 4. **What is a fluent API?** Methods that return `this` (or the next page) so calls chain: `registration.fullName(...).track(...).session(...)`.

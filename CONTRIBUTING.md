@@ -5,7 +5,7 @@ Thanks for helping improve this learning lab. The aim is examples that a beginne
 ## Ground rules
 
 1. **Keep the learning order.** Features live in numbered folders that follow [the learning roadmap](docs/LEARNING_ROADMAP.md). Put a new lesson in the folder for its topic.
-2. **Prefer the practice site.** Browser lessons run against `src/test/resources/practice-site/`, so they work offline and in CI. Use live sites only in `24_live_orangehrm` with the `@ui` tag.
+2. **Use a well-known practice site, and keep a local copy.** Browser lessons open public practice pages (the-internet.herokuapp.com, www.selenium.dev/selenium/web/) by default, named like `the-internet/tables` (see `PracticeSites`). Each one has a copy with the same path under `src/test/resources/practice-site/` for offline runs (`-Dpractice.site=local`) and the fast CI jobs. Never submit real data to a public site.
 3. **Assert, don't log.** Every `Then` step must fail when the result is wrong.
 4. **No secrets.** Read credentials from the environment through `LocalEnvironment`. Never commit `.env.local`.
 5. **Explain the why.** A short comment on the class says what the lesson teaches and when not to use the technique.
@@ -14,14 +14,15 @@ Thanks for helping improve this learning lab. The aim is examples that a beginne
 
 ```bash
 mvn --batch-mode verify            # offline checks
-mvn --batch-mode verify -Plab      # browser lessons (needs Chrome, Edge or Firefox)
+mvn --batch-mode verify -Plab      # browser lessons on the live sites (needs Chrome, Edge or Firefox)
+mvn --batch-mode verify -Plab -Dpractice.site=local   # the same lessons on the local copies
 ```
 
 Fill in the pull request template, including which commands you ran. CI runs the lessons in Chrome, Firefox, Edge and on a Selenium Grid.
 
 ## Adding a lesson
 
-1. Add a page under `src/test/resources/practice-site/` and link it from `index.html`.
+1. Pick a live practice page (add its site to `PracticeSites` if it is new), then add a copy with the same ids, names and texts under `src/test/resources/practice-site/<site>/<path>` and link it from `index.html`.
 2. Add a page object under `src/main/java/com/page_objects/practice/` that extends `BasePage`.
 3. Add step definitions under `src/test/java/com/steps/` that take `TestContext` in their constructor.
 4. Add a feature under the right numbered folder, tagged `@lab` plus a topic tag.

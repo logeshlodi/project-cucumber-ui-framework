@@ -6,7 +6,7 @@
 ![Cucumber](https://img.shields.io/badge/Cucumber-8.1-brightgreen)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A Java, Selenium and Cucumber learning repository that goes from first install to an enterprise-style framework, with runnable lessons, interview preparation and current practices. Every browser lesson runs against a small practice site that the test run serves locally, so the examples work offline and in CI.
+A Java, Selenium and Cucumber learning repository that goes from first install to an enterprise-style framework, with runnable lessons, interview preparation and current practices. Every browser lesson runs against a live public practice site (the-internet.herokuapp.com and Selenium's own test pages at www.selenium.dev/selenium/web/), and local copies of those pages let the same lessons run offline and in fast CI.
 
 ## Learning objectives
 
@@ -44,13 +44,16 @@ flowchart LR
   P --> D
   D -->|remote.url unset| L[Local Chrome / Edge / Firefox]
   D -->|remote.url set| G[Selenium Grid]
-  L --> W[Practice site<br/>JDK SimpleFileServer]
+  L --> V[Live practice sites<br/>the-internet, selenium.dev<br/>practice.site=live]
+  G --> V
+  L --> W[Local copies of those pages<br/>JDK SimpleFileServer<br/>practice.site=local]
   G --> W
   D --> O[Live OrangeHRM demo<br/>@ui only]
 ```
 
 - `FrameworkConfig` resolves settings: `-D` property, then environment variable, then `.env.local`, then `config.properties`.
 - `BrowserHooks` starts a browser only for `@lab` and `@ui` scenarios and attaches a screenshot when a step fails.
+- `PracticeSites` turns a lesson page name such as `the-internet/javascript_alerts` into its live address, or, with `-Dpractice.site=local`, into the local copy with the same path.
 
 ## Folder structure
 
@@ -70,17 +73,17 @@ flowchart LR
     └── test/
         ├── java/com/runner/      # RunCucumberTest (JUnit Platform suite)
         ├── java/com/steps/       # Step definitions, one class per topic
-        ├── java/com/support/     # TestContext, BrowserHooks, PracticeSite
+        ├── java/com/support/     # TestContext, BrowserHooks, PracticeSites, PracticeSite
         └── resources/
             ├── features/         # 00_framework ... 24_live_orangehrm, ai/
-            ├── practice-site/    # Static HTML pages for every browser lesson
+            ├── practice-site/    # Local copies of the live practice pages (the-internet/, selenium/)
             └── test-data/        # Files used by the upload lesson
 ```
 
 ## Prerequisites
 
 - JDK 25 or later and Maven 3.9 or later
-- Chrome, Edge or Firefox for browser lessons
+- Chrome, Edge or Firefox for browser lessons, and internet access (or `-Dpractice.site=local`)
 - Docker Desktop, only for Selenium Grid
 
 Full instructions, IDE set-up (IntelliJ, Eclipse, VS Code) and troubleshooting are in [the setup guide](docs/SETUP.md).
@@ -91,22 +94,25 @@ Full instructions, IDE set-up (IntelliJ, Eclipse, VS Code) and troubleshooting a
 git clone https://github.com/logeshlodi/ui_automation_cucumber.git
 cd ui_automation_cucumber
 mvn --batch-mode --no-transfer-progress verify          # offline framework checks
-mvn --batch-mode --no-transfer-progress verify -Plab    # every browser lesson
+mvn --batch-mode --no-transfer-progress verify -Plab    # every browser lesson, on the live practice sites
+mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # the same, offline
 ```
 
 ## Running tests
 
 | Goal | Command |
 | --- | --- |
-| Entire browser suite | `mvn verify -Plab` |
+| Entire browser suite (live sites) | `mvn verify -Plab` |
+| Offline, on the local copies | `mvn verify -Plab -Dpractice.site=local` |
+| Every browser scenario, lessons and OrangeHRM | `mvn verify -Plive` |
 | Watch it, with highlighting | `mvn verify -Plab -Dheadless=false -Dhighlight.elements=true` |
 | One topic by tag | `mvn verify -Plab -Dcucumber.filter.tags="@frames"` |
 | One feature file | `mvn verify -Plab -Dcucumber.features=classpath:features/08_frames/Frames.feature` |
 | Another browser | `mvn verify -Plab -Dbrowser=firefox` |
 | Parallel | `mvn verify -Plab -Dcucumber.parallel=true -Dcucumber.threads=4` |
-| Selenium Grid | `docker compose up -d` then `mvn verify -Plab -Dremote.url=http://localhost:4444 -Dpractice.site.host=host.docker.internal` |
+| Selenium Grid | `docker compose up -d` then `mvn verify -Plab -Dremote.url=http://localhost:4444` (add `-Dpractice.site=local -Dpractice.site.host=host.docker.internal` for the local copies) |
 | Re-run failures | `.\scripts\rerun-failed.ps1 -Plab` or `scripts/rerun-failed.sh -Plab` |
-| Live OrangeHRM | `mvn verify -Pui` with `ORANGEHRM_USERNAME` and `ORANGEHRM_PASSWORD` set |
+| Live OrangeHRM | `mvn verify -Pui` (the demo's public login, or `ORANGEHRM_USERNAME` and `ORANGEHRM_PASSWORD`) |
 | AI drafting (billable) | `mvn verify -Pai` with `OPENAI_API_KEY` set |
 
 ### Profiles and tags
@@ -114,8 +120,9 @@ mvn --batch-mode --no-transfer-progress verify -Plab    # every browser lesson
 | Profile | Tags run | Needs |
 | --- | --- | --- |
 | (default) | `@framework` | Nothing |
-| `lab` | `@framework` and `@lab` | A local browser or a Grid |
-| `ui` | `@ui` | Internet and OrangeHRM credentials |
+| `lab` | `@framework` and `@lab` | A local browser or a Grid; internet unless `-Dpractice.site=local` |
+| `ui` | `@ui` | Internet (uses the OrangeHRM demo's public login unless you set your own) |
+| `live` | `@lab` and `@ui` | Internet; what the "Live sites" CI job runs |
 | `ai` | `@ai` | `OPENAI_API_KEY`; makes a paid API call |
 
 ## Lessons
@@ -125,7 +132,7 @@ mvn --batch-mode --no-transfer-progress verify -Plab    # every browser lesson
 | 00 | Configuration and Scenario Outlines (offline) | `00_framework/Framework_Configuration.feature` |
 | 04 | Locators, including relative locators | `04_locators/Locators.feature` |
 | 05 | Soft assertions | `05_assertions/Soft_Assertions.feature` |
-| 06 | Explicit waits | `06_waits/Pending_Timesheet.feature` |
+| 06 | Explicit waits | `06_waits/Dynamic_Loading.feature` |
 | 07 | Mouse and keyboard actions | `07_actions/Mouse_And_Keyboard_Actions.feature` |
 | 08 | Frames | `08_frames/Frames.feature` |
 | 09 | Windows and tabs | `09_windows/Windows_And_Tabs.feature` |
@@ -133,13 +140,32 @@ mvn --batch-mode --no-transfer-progress verify -Plab    # every browser lesson
 | 11 | JavaScript execution | `11_javascript/JavaScript_Execution.feature` |
 | 12 | Shadow DOM | `12_shadow_dom/Shadow_DOM.feature` |
 | 13 | Tables | `13_tables/Tables.feature` |
-| 14 | Forms and drop-downs | `14_forms_dropdowns/Directory_Search.feature` |
+| 14 | Forms and drop-downs | `14_forms_dropdowns/Native_Dropdown.feature` |
 | 15 | Upload and download | `15_upload_download/Upload_And_Download.feature` |
 | 16 | Data-driven tests | `16_data_driven/Registration.feature` |
-| 24 | Live application with secrets | `24_live_orangehrm/OrangeHRM_Login.feature` |
+| 24 | Live application, credentials from the environment | `24_live_orangehrm/OrangeHRM_Login.feature` |
 | AI | AI-assisted Gherkin drafting | `ai/Ai_Gherkin_Drafting.feature` |
 
-Lessons 06 and 14 are the original "Verify pending timesheet" and "Verify CEO name" scenarios, moved to the practice site and given real assertions.
+### Where each lesson runs (checked December 2026)
+
+| # | Live page (default) | Local copy (`-Dpractice.site=local`) |
+| --- | --- | --- |
+| 04 | [Selenium web form](https://www.selenium.dev/selenium/web/web-form.html) | `practice-site/selenium/web-form.html` |
+| 05 | [the-internet Data Tables](https://the-internet.herokuapp.com/tables), table 2 | `practice-site/the-internet/tables.html` |
+| 06 | [the-internet Dynamic Loading 1](https://the-internet.herokuapp.com/dynamic_loading/1) and [2](https://the-internet.herokuapp.com/dynamic_loading/2) | `practice-site/the-internet/dynamic_loading/` |
+| 07 | [the-internet Hovers](https://the-internet.herokuapp.com/hovers), [Key Presses](https://the-internet.herokuapp.com/key_presses), [Selenium mouse_interaction](https://www.selenium.dev/selenium/web/mouse_interaction.html) | `practice-site/the-internet/hovers.html`, `key_presses.html`, `practice-site/selenium/mouse_interaction.html` |
+| 08 | [Selenium iframes](https://www.selenium.dev/selenium/web/iframes.html), [the-internet Nested Frames](https://the-internet.herokuapp.com/nested_frames) | `practice-site/selenium/iframes.html`, `practice-site/the-internet/nested_frames.html` |
+| 09 | [the-internet Multiple Windows](https://the-internet.herokuapp.com/windows) | `practice-site/the-internet/windows.html` |
+| 10 | [the-internet JavaScript Alerts](https://the-internet.herokuapp.com/javascript_alerts) | `practice-site/the-internet/javascript_alerts.html` |
+| 11 | [Selenium web form](https://www.selenium.dev/selenium/web/web-form.html) | `practice-site/selenium/web-form.html` |
+| 12 | [Selenium shadowRootPage](https://www.selenium.dev/selenium/web/shadowRootPage.html) | `practice-site/selenium/shadowRootPage.html` |
+| 13 | [the-internet Data Tables](https://the-internet.herokuapp.com/tables), table 1 | `practice-site/the-internet/tables.html` |
+| 14 | [the-internet Dropdown](https://the-internet.herokuapp.com/dropdown) | `practice-site/the-internet/dropdown.html` |
+| 15 | [Selenium web form](https://www.selenium.dev/selenium/web/web-form.html) (file chosen, not sent), [Selenium Downloads](https://www.selenium.dev/selenium/web/downloads/download.html) | `practice-site/selenium/web-form.html`, `practice-site/selenium/downloads/` |
+| 16 | [Selenium web form](https://www.selenium.dev/selenium/web/web-form.html), [the-internet Login Page](https://the-internet.herokuapp.com/login) | `practice-site/selenium/web-form.html`, `practice-site/the-internet/login.html` |
+| 24 | [OrangeHRM demo](https://opensource-demo.orangehrmlive.com/) | none: always live |
+
+Until December 2026 the lessons ran only on pages that existed in this repository. They now use these public practice pages, which their owners keep for exactly this purpose, and each feature file says what moved and why. Lessons 06 and 14 began as the original "Verify pending timesheet" and "Verify CEO name" OrangeHRM scenarios; OrangeHRM's demo data changes every day and its Job Title list is not a native `<select>`, so they now teach the same waits and `Select` strategies on the-internet's Dynamic Loading and Dropdown pages. Lesson 16's login rows use `tomsmith` / `SuperSecretPassword!`, and lesson 24 uses `Admin` / `admin123`: the demo logins those sites print on their own pages for everyone.
 
 ## Reports
 
@@ -159,21 +185,22 @@ Lessons 06 and 14 are the original "Verify pending timesheet" and "Verify CEO na
 | `timeout.seconds` | `20` | `-Dtimeout.seconds=30` |
 | `highlight.elements` | `false` | `-Dhighlight.elements=true` |
 | `remote.url` | unset (local browser) | `-Dremote.url=http://localhost:4444` |
-| `practice.site.host` | `127.0.0.1` | `-Dpractice.site.host=host.docker.internal` for Docker browsers |
+| `practice.site` | `live` | `-Dpractice.site=local` or `PRACTICE_SITE=local` for the offline copies |
+| `practice.site.host` | `127.0.0.1` | `-Dpractice.site.host=host.docker.internal` for Docker browsers (local copies only) |
 | `app.url` | OrangeHRM demo login | `-Dapp.url=...` |
-| `ORANGEHRM_USERNAME`, `ORANGEHRM_PASSWORD` | none | Environment, CI secret or `.env.local` |
+| `ORANGEHRM_USERNAME`, `ORANGEHRM_PASSWORD` | the demo's public login (`orangehrm.demo.*` in `config.properties`) | Environment, CI secret or `.env.local` |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | none, `gpt-5-mini` | Environment or `.env.local` |
 
 Copy [`.env.example`](.env.example) to `.env.local` for local secrets. It is ignored by git.
 
 ## Continuous integration
 
-The [CI workflow](.github/workflows/ci.yml) runs on every push and pull request:
+The [CI workflow](.github/workflows/ci.yml) runs on every push and pull request, weekly (Monday) and by hand:
 
 1. **Build and framework checks:** the offline suite.
-2. **Browser lessons:** every `@lab` scenario in parallel on Chrome, Firefox and Edge.
+2. **Browser lessons:** every `@lab` scenario in parallel on Chrome, Firefox and Edge, on the local copies of the practice pages (fast and repeatable).
 3. **Selenium Grid:** the same lessons through a `selenium/standalone-chrome` service container.
-4. **Live browser scenario:** manual only (`run_ui=true`), using the `ORANGEHRM_USERNAME` and `ORANGEHRM_PASSWORD` repository secrets.
+4. **Live sites:** every browser scenario (`-Plive`: all lessons and the OrangeHRM login) on its live site, on pull requests, weekly and by hand (not on pushes to main, because the sites are not ours). It uses the `ORANGEHRM_USERNAME` and `ORANGEHRM_PASSWORD` repository secrets when they are set and the demo's public login otherwise, and writes the scenario totals to the job summary.
 
 Reports are uploaded as artifacts even when a job fails. The AI key is never given to CI.
 
@@ -212,7 +239,7 @@ Seven guides with beginner, intermediate and advanced questions, enterprise scen
 
 ## Future enhancements
 
-- Live OrangeHRM versions of the Directory and Timesheet lessons (custom drop-downs, autocomplete).
+- OrangeHRM versions of a custom drop-down and an autocomplete lesson, once a stable demo record exists.
 - Visual comparison and accessibility checks (axe-core) as optional lessons.
 - WebDriver BiDi examples: console logs, network interception, basic authentication.
 - Managed downloads on Selenium Grid so the download lesson also runs remotely.

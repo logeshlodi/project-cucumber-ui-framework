@@ -13,7 +13,7 @@ Covers roadmap steps 19 to 23. Read with `docker-compose.yml`, `.github/workflow
 
 1. **How does parallel execution work here?** The JUnit Platform runs scenarios on a fixed thread pool (`-Dcucumber.parallel=true -Dcucumber.threads=4`). Each thread has its own browser through `ThreadLocal<WebDriver>` and its own `TestContext`.
 2. **How do you switch between local and Grid runs?** Set `remote.url`. `DriverManager` builds the same browser options and creates a `RemoteWebDriver` instead of a local driver.
-3. **Why does a Grid browser need `host.docker.internal`?** Inside a container, `127.0.0.1` is the container itself. `host.docker.internal` points back to the machine running the tests and the practice site.
+3. **Why does a Grid browser need `host.docker.internal`?** Inside a container, `127.0.0.1` is the container itself. `host.docker.internal` points back to the machine running the tests and the local copies of the practice pages (live practice sites need no such address).
 4. **How do uploads work on a remote browser?** `LocalFileDetector` streams the local file to the node; without it the node looks for a path that only exists on your machine.
 5. **What does the CI workflow run?** Offline checks, then browser lessons in parallel on Chrome, Firefox and Edge, then the same lessons through a `selenium/standalone-chrome` service container. A manual job runs the live OrangeHRM scenario with secrets.
 
