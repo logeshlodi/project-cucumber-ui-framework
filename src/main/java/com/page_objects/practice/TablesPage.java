@@ -9,9 +9,14 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-/** Reads an HTML table into a list of rows keyed by column header. */
+/**
+ * Reads an HTML table into a list of rows keyed by column header. Dec 2026: the table is the
+ * first one on the-internet's Data Tables page ({@code #table1}); a row is named by its
+ * "Last Name" cell.
+ */
 public final class TablesPage extends BasePage {
-    private static final By TABLE = By.id("employees");
+    private static final By TABLE = By.id("table1");
+    private static final String ROW_NAME_COLUMN = "Last Name";
 
     public TablesPage(WebDriver driver, Duration timeout, boolean highlight) {
         super(driver, timeout, highlight);
@@ -34,9 +39,20 @@ public final class TablesPage extends BasePage {
                 .toList();
     }
 
+    /** The rows, keeping only the named columns, in the table's order. */
+    public List<Map<String, String>> rows(List<String> columns) {
+        return rows().stream()
+                .map(row -> {
+                    Map<String, String> kept = new LinkedHashMap<>();
+                    columns.forEach(column -> kept.put(column, row.get(column)));
+                    return kept;
+                })
+                .toList();
+    }
+
     public String cell(String rowName, String column) {
         return rows().stream()
-                .filter(row -> rowName.equals(row.get("Name")))
+                .filter(row -> rowName.equals(row.get(ROW_NAME_COLUMN)))
                 .map(row -> row.get(column))
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("No row named " + rowName));

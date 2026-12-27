@@ -11,14 +11,14 @@ import org.openqa.selenium.support.ui.Select;
  * typo in a feature file silently selected nothing. An enum fails fast with a clear message.
  */
 public enum DropdownStrategy {
-    /** Matches the option text the user sees, for example "Chief Executive Officer". */
+    /** Matches the option text the user sees, for example "Option 2". */
     TEXT {
         @Override
         public void select(Select dropdown, String option) {
             dropdown.selectByVisibleText(option);
         }
     },
-    /** Matches the option's {@code value} attribute, for example "ceo". */
+    /** Matches the option's {@code value} attribute, for example "2". */
     VALUE {
         @Override
         public void select(Select dropdown, String option) {

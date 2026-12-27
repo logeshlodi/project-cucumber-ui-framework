@@ -9,7 +9,7 @@ Work through the stages in order. Each step names where to look in this reposito
 | 3 | Basics: Gherkin and BDD | `00_framework/Framework_Configuration.feature`, tags, Background, Scenario Outline | [Cucumber and BDD](interview/02-cucumber-bdd.md) |
 | 4 | Locators | `04_locators/Locators.feature`, `LocatorType`, `LocatorsPage` | [Selenium core](interview/03-selenium-core.md) |
 | 5 | Assertions | `05_assertions/Soft_Assertions.feature`, AssertJ `SoftAssertions` | [Selenium core](interview/03-selenium-core.md) |
-| 6 | Waits | `06_waits/Pending_Timesheet.feature`, `BasePage.visible`, `FluentWait` in `FilesPage` | [Selenium core](interview/03-selenium-core.md) |
+| 6 | Waits | `06_waits/Dynamic_Loading.feature`, `BasePage.visible`, `FluentWait` in `FilesPage` | [Selenium core](interview/03-selenium-core.md) |
 | 7 | Actions | `07_actions/Mouse_And_Keyboard_Actions.feature`, `ActionsPage` | [Browser interactions](interview/04-browser-interactions.md) |
 | 8 | Frames | `08_frames/Frames.feature`, `FramesPage` | [Browser interactions](interview/04-browser-interactions.md) |
 | 9 | Windows | `09_windows/Windows_And_Tabs.feature`, `WindowsPage` | [Browser interactions](interview/04-browser-interactions.md) |
@@ -17,7 +17,7 @@ Work through the stages in order. Each step names where to look in this reposito
 | 11 | JavaScript execution | `11_javascript/JavaScript_Execution.feature`, `JavaScriptActions` | [Browser interactions](interview/04-browser-interactions.md) |
 | 12 | Shadow DOM | `12_shadow_dom/Shadow_DOM.feature`, `ShadowDomPage` | [Browser interactions](interview/04-browser-interactions.md) |
 | 13 | Tables | `13_tables/Tables.feature`, `TablesPage` | [Browser interactions](interview/04-browser-interactions.md) |
-| 14 | Forms | `14_forms_dropdowns/Directory_Search.feature`, `16_data_driven/Registration.feature`, `DropdownStrategy` | [Browser interactions](interview/04-browser-interactions.md) |
+| 14 | Forms | `14_forms_dropdowns/Native_Dropdown.feature`, `16_data_driven/Registration.feature`, `DropdownStrategy` | [Browser interactions](interview/04-browser-interactions.md) |
 | 15 | File upload and download | `15_upload_download/Upload_And_Download.feature`, download preferences in `DriverManager` | [Browser interactions](interview/04-browser-interactions.md) |
 | 16 | Data-driven testing | `16_data_driven/Registration.feature`: data tables, Scenario Outline, named Examples | [Cucumber and BDD](interview/02-cucumber-bdd.md) |
 | 17 | Page Object Model | `BasePage`, `page_objects/practice/`, fluent page methods, `TestContext.page(...)` factory | [Framework design](interview/05-framework-design.md) |

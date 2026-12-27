@@ -41,16 +41,25 @@ public class TestContext {
         this.practiceSite = baseUrl;
     }
 
-    /** Opens a page of the bundled practice site in the current browser. */
+    /** Opens a lesson page, for example {@code openPracticePage("the-internet/javascript_alerts")}. */
     public void openPracticePage(String path) {
         driver().navigate().to(practicePage(path).toString());
     }
 
-    /** Resolves a page of the bundled practice site, for example {@code practicePage("directory.html")}. */
+    /**
+     * Resolves a lesson page. Dec 2026: pages are named after the live practice site they come
+     * from ({@code the-internet/...} or {@code selenium/...}, see {@link PracticeSites}). With
+     * {@code practice.site=live} (the default) that is the public page; with
+     * {@code practice.site=local} it is the copy under src/test/resources/practice-site with the
+     * same path (".html" is added when the live address has no extension).
+     */
     public URI practicePage(String path) {
-        if (practiceSite == null) {
-            throw new IllegalStateException("The practice site only runs for scenarios tagged @lab.");
+        if (configuration.usesLivePracticeSites()) {
+            return PracticeSites.live(path);
         }
-        return practiceSite.resolve(path);
+        if (practiceSite == null) {
+            throw new IllegalStateException("The local practice site only runs for scenarios tagged @lab.");
+        }
+        return practiceSite.resolve(PracticeSites.localPath(path));
     }
 }

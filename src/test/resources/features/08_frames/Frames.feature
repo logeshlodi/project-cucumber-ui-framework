@@ -2,12 +2,15 @@
 Feature: Working inside iframes
   WebDriver only sees one document at a time, so it must switch into a frame and back out.
 
-  Background:
-    Given the practice page "frames.html" is open
+  # Dec 2026: moved from pages that only existed in this repository to live practice pages:
+  # Selenium's own iframes.html (an iframe with an id and a name, holding a form) and
+  # the-internet's Nested Frames page (frames inside a frame).
 
   Scenario Outline: Switch into a frame by <how>
-    When the user switches into the editor frame by "<how>" and saves the note "Call the vendor"
-    Then the frame shows "Saved: Call the vendor"
+    Given the practice page "selenium/iframes.html" is open
+    When the user switches into the form frame by "<how>" and types "learner@example.com" into Email
+    Then the Email field in the frame holds "learner@example.com"
+    And after leaving the frame the main page says "This is the heading"
 
     Examples:
       | how     |
@@ -15,7 +18,8 @@ Feature: Working inside iframes
       | name    |
       | element |
 
-  Scenario: Go into a nested frame and come all the way back out
-    When the user switches into the editor frame by "id" and saves the note "Draft"
-    Then the nested frame says "Hello from the nested frame"
-    And after leaving the frames the main page says "This text lives in the main page."
+  Scenario: Go into a nested frame, step out one level, then all the way out
+    Given the practice page "the-internet/nested_frames" is open
+    Then the middle frame inside the top frame says "MIDDLE"
+    And one level up, the left frame says "LEFT"
+    And back at the top of the page, the bottom frame says "BOTTOM"

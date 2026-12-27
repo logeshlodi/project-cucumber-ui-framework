@@ -9,30 +9,39 @@ import org.junit.jupiter.api.Assertions;
 public class FrameSteps {
     private final TestContext context;
     private FramesPage frames;
-    private String savedNote;
 
     public FrameSteps(TestContext context) {
         this.context = context;
     }
 
-    @When("the user switches into the editor frame by {string} and saves the note {string}")
-    public void theUserSwitchesIntoTheEditorFrame(String how, String note) {
-        frames = context.page(FramesPage::new).switchToEditorFrameBy(how);
-        savedNote = frames.saveNote(note);
+    @When("the user switches into the form frame by {string} and types {string} into Email")
+    public void theUserSwitchesIntoTheFormFrame(String how, String email) {
+        frames = context.page(FramesPage::new).switchToFormFrameBy(how).typeEmail(email);
     }
 
-    @Then("the frame shows {string}")
-    public void theFrameShows(String expected) {
-        Assertions.assertEquals(expected, savedNote);
+    @Then("the Email field in the frame holds {string}")
+    public void theEmailFieldInTheFrameHolds(String expected) {
+        Assertions.assertEquals(expected, frames.emailValue());
     }
 
-    @Then("the nested frame says {string}")
-    public void theNestedFrameSays(String expected) {
-        Assertions.assertEquals(expected, frames.nestedFrameText());
+    @Then("after leaving the frame the main page says {string}")
+    public void afterLeavingTheFrameTheMainPageSays(String expected) {
+        Assertions.assertEquals(expected, frames.mainPageHeadingAfterLeavingFrames());
     }
 
-    @Then("after leaving the frames the main page says {string}")
-    public void afterLeavingTheFramesTheMainPageSays(String expected) {
-        Assertions.assertEquals(expected, frames.mainPageTextAfterLeavingFrames());
+    @Then("the middle frame inside the top frame says {string}")
+    public void theMiddleFrameSays(String expected) {
+        frames = context.page(FramesPage::new);
+        Assertions.assertEquals(expected, frames.middleFrameText());
+    }
+
+    @Then("one level up, the left frame says {string}")
+    public void oneLevelUpTheLeftFrameSays(String expected) {
+        Assertions.assertEquals(expected, frames.leftFrameTextOneLevelUp());
+    }
+
+    @Then("back at the top of the page, the bottom frame says {string}")
+    public void backAtTheTopTheBottomFrameSays(String expected) {
+        Assertions.assertEquals(expected, frames.bottomFrameTextFromTheTop());
     }
 }

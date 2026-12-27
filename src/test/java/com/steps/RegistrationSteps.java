@@ -10,34 +10,35 @@ import org.junit.jupiter.api.Assertions;
 /** Data-driven form filling: a Gherkin data table becomes a Map, a Scenario Outline row becomes arguments. */
 public class RegistrationSteps {
     private final TestContext context;
-    private String summary;
+    private Map<String, String> received;
+    private String loginMessage;
 
     public RegistrationSteps(TestContext context) {
         this.context = context;
     }
 
-    @When("the user registers with:")
-    public void theUserRegistersWith(Map<String, String> details) {
-        summary = register(details.get("name"), details.get("track"), details.get("session"),
-                "yes".equalsIgnoreCase(details.get("newsletter")));
+    @When("the user fills the web form with:")
+    public void theUserFillsTheWebFormWith(Map<String, String> details) {
+        received = context.page(RegistrationPage::new)
+                .text(details.get("text"))
+                .dropdown(details.get("dropdown"))
+                .tick(details.get("checkbox"))
+                .tick(details.get("radio"))
+                .submit();
     }
 
-    @When("the user registers as {string} for {string} in the {string} session")
-    public void theUserRegistersAs(String name, String track, String session) {
-        summary = register(name, track, session, false);
+    @Then("the form is received with:")
+    public void theFormIsReceivedWith(Map<String, String> expected) {
+        expected.forEach((name, value) -> Assertions.assertEquals(value, received.get(name), name));
     }
 
-    @Then("the registration summary is {string}")
-    public void theRegistrationSummaryIs(String expected) {
-        Assertions.assertEquals(expected, summary);
+    @When("the user logs in as {string} with the password {string}")
+    public void theUserLogsIn(String username, String password) {
+        loginMessage = context.page(RegistrationPage::new).logIn(username, password);
     }
 
-    private String register(String name, String track, String session, boolean newsletter) {
-        return context.page(RegistrationPage::new)
-                .fullName(name)
-                .track(track)
-                .session(session)
-                .newsletter(newsletter)
-                .register();
+    @Then("the login page says {string}")
+    public void theLoginPageSays(String expected) {
+        Assertions.assertEquals(expected, loginMessage);
     }
 }

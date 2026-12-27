@@ -13,29 +13,29 @@ import org.junit.jupiter.api.Assertions;
 
 public class FileSteps {
     private final TestContext context;
-    private String uploadMessage;
+    private String chosenFile;
     private Path downloaded;
 
     public FileSteps(TestContext context) {
         this.context = context;
     }
 
-    @When("the user uploads the test data file {string}")
-    public void theUserUploadsTheTestDataFile(String fileName) throws URISyntaxException {
+    @When("the user chooses the test data file {string}")
+    public void theUserChoosesTheTestDataFile(String fileName) throws URISyntaxException {
         Path file = Path.of(getClass().getResource("/test-data/" + fileName).toURI());
-        uploadMessage = context.page(FilesPage::new).upload(file);
+        chosenFile = context.page(FilesPage::new).chooseFile(file);
     }
 
-    @Then("the page confirms {string}")
-    public void thePageConfirms(String expected) {
-        Assertions.assertEquals(expected, uploadMessage);
+    @Then("the file input holds {string}")
+    public void theFileInputHolds(String expected) {
+        Assertions.assertEquals(expected, chosenFile);
     }
 
-    @When("the user downloads {string}")
-    public void theUserDownloads(String fileName) throws IOException {
+    @When("the user downloads {string} with the {string} link")
+    public void theUserDownloads(String fileName, String linkText) throws IOException {
         Files.createDirectories(DriverManager.downloadDirectory());
         Files.deleteIfExists(DriverManager.downloadDirectory().resolve(fileName));
-        downloaded = context.page(FilesPage::new).download(DriverManager.downloadDirectory(), fileName);
+        downloaded = context.page(FilesPage::new).download(DriverManager.downloadDirectory(), fileName, linkText);
     }
 
     @Then("the downloaded file contains {string}")

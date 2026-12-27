@@ -1,29 +1,37 @@
 @lab @data-driven @forms
-Feature: Data-driven registration
-  Two ways to feed data into one flow: a data table for one record, and a Scenario Outline
+Feature: Data-driven forms
+  Two ways to feed data into a flow: a data table for one record, and a Scenario Outline
   for many records including invalid ones.
 
-  Background:
-    Given the practice page "form.html" is open
+  # Dec 2026: moved from a registration page that only existed in this repository to two live
+  # practice pages. The data table fills Selenium's own web form (text box, drop-down, check box,
+  # radio button); its Submit sends the values in the address of the next page, so the test can
+  # read back exactly what was sent. The Scenario Outline runs the-internet's Login Page
+  # (the-internet.herokuapp.com/login) with valid and invalid logins; tomsmith and
+  # SuperSecretPassword! are the demo login that page prints for everyone.
 
-  Scenario: Register with a data table
-    When the user registers with:
-      | name       | Linda Anderson |
-      | track      | Playwright     |
-      | session    | Afternoon      |
-      | newsletter | yes            |
-    Then the registration summary is "Linda Anderson registered for Playwright (Afternoon) with newsletter"
+  Scenario: Fill a form from a data table
+    Given the practice page "selenium/web-form.html" is open
+    When the user fills the web form with:
+      | text     | Linda Anderson   |
+      | dropdown | Two              |
+      | checkbox | Default checkbox |
+      | radio    | Default radio    |
+    Then the form is received with:
+      | my-text   | Linda Anderson |
+      | my-select | 2              |
 
-  Scenario Outline: Register <name> for <track>
-    When the user registers as "<name>" for "<track>" in the "<session>" session
-    Then the registration summary is "<summary>"
+  Scenario Outline: Log in as "<username>"
+    Given the practice page "the-internet/login" is open
+    When the user logs in as "<username>" with the password "<password>"
+    Then the login page says "<message>"
 
-    Examples: Valid registrations
-      | name        | track       | session   | summary                                                          |
-      | Priya Raman | Selenium    | Morning   | Priya Raman registered for Selenium (Morning) without newsletter |
-      | Arun Kumar  | API testing | Afternoon | Arun Kumar registered for API testing (Afternoon) without newsletter |
+    Examples: Valid login
+      | username | password             | message                        |
+      | tomsmith | SuperSecretPassword! | You logged into a secure area! |
 
-    Examples: Missing details
-      | name       | track    | session | summary                             |
-      | John Smith |          | Morning | Please complete all required fields |
-      |            | Selenium | Morning | Please complete all required fields |
+    Examples: Invalid logins
+      | username | password             | message                   |
+      | tomsmith | not-the-password     | Your password is invalid! |
+      | nobody   | SuperSecretPassword! | Your username is invalid! |
+      |          |                      | Your username is invalid! |

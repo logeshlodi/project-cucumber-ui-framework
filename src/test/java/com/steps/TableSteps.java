@@ -14,9 +14,11 @@ public class TableSteps {
         this.context = context;
     }
 
-    @Then("the employees table contains exactly:")
-    public void theEmployeesTableContainsExactly(List<Map<String, String>> expectedRows) {
-        Assertions.assertEquals(expectedRows, context.page(TablesPage::new).rows());
+    /** Only the columns the data table names are compared, so an Action column of links does not matter. */
+    @Then("the first table contains exactly:")
+    public void theFirstTableContainsExactly(List<Map<String, String>> expectedRows) {
+        List<String> columns = List.copyOf(expectedRows.getFirst().keySet());
+        Assertions.assertEquals(expectedRows, context.page(TablesPage::new).rows(columns));
     }
 
     @Then("the {string} of {string} is {string}")
@@ -24,10 +26,10 @@ public class TableSteps {
         Assertions.assertEquals(expected, context.page(TablesPage::new).cell(name, column));
     }
 
-    @Then("{int} employees work in {string}")
-    public void employeesWorkIn(int expected, String department) {
+    @Then("{int} people owe {string}")
+    public void peopleOwe(int expected, String due) {
         long actual = context.page(TablesPage::new).rows().stream()
-                .filter(row -> department.equals(row.get("Department")))
+                .filter(row -> due.equals(row.get("Due")))
                 .count();
         Assertions.assertEquals(expected, actual);
     }

@@ -42,7 +42,7 @@ Covers roadmap steps 7 to 15. Read with features `07` to `16` and the page objec
 
 - Wrap each interaction in a page object method that names the user's intent.
 - Prefer real user gestures; use JavaScript only where the API has no equivalent.
-- Trade-off: a practice site is stable and fast but simpler than real apps; the `@ui` OrangeHRM scenario keeps one live example.
+- Trade-off: the lessons run on public practice sites (real pages, but they can change or go down) and on local copies of them (stable and fast, but only as current as the copy); CI runs both.
 
 ## Official documentation
 

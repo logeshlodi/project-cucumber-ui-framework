@@ -12,13 +12,22 @@ public class ShadowDomSteps {
         this.context = context;
     }
 
-    @Then("the badge inside the shadow root shows {string}")
-    public void theBadgeInsideTheShadowRootShows(String expected) {
-        Assertions.assertEquals(expected, context.page(ShadowDomPage::new).userName());
+    @Then("the shadow root of the custom element holds {int} check box")
+    public void theShadowRootHoldsCheckBoxes(int expected) {
+        Assertions.assertEquals(expected, page().checkBoxesInShadowRoot());
     }
 
-    @Then("following the user inside the shadow root shows {string}")
-    public void followingTheUserShows(String expected) {
-        Assertions.assertEquals(expected, context.page(ShadowDomPage::new).followAndReadStatus());
+    @Then("the check box inside the shadow root is not ticked")
+    public void theCheckBoxInsideTheShadowRootIsNotTicked() {
+        Assertions.assertFalse(page().checkBoxTicked());
+    }
+
+    @Then("clicking the check box inside the shadow root ticks it")
+    public void clickingTheCheckBoxTicksIt() {
+        Assertions.assertTrue(page().clickCheckBoxAndReadState());
+    }
+
+    private ShadowDomPage page() {
+        return context.page(ShadowDomPage::new);
     }
 }

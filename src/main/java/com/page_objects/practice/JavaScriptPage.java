@@ -11,27 +11,30 @@ import org.openqa.selenium.WebElement;
  * JavascriptExecutor for the few things WebDriver does not do directly. Prefer real user
  * actions: a JavaScript click skips the checks a user's click goes through (visibility,
  * overlapping elements), so it can pass a test that a real user would fail.
+ *
+ * <p>Dec 2026: the page is Selenium's web form. Its Submit button opens submitted-form.html,
+ * which says "Received!" in {@code #message}; its read-only field is {@code my-readonly}.
  */
 public final class JavaScriptPage extends BasePage {
-    private static final By CLAIM_OFFER = By.id("claim-offer");
+    private static final By SUBMIT = By.cssSelector("button[type='submit']");
 
     public JavaScriptPage(WebDriver driver, Duration timeout, boolean highlight) {
         super(driver, timeout, highlight);
     }
 
-    public JavaScriptPage scrollToOfferAndClaimIt() {
-        WebElement offer = driver.findElement(CLAIM_OFFER);
-        js().executeScript("arguments[0].scrollIntoView({block: 'center'});", offer);
-        click(CLAIM_OFFER);
+    public JavaScriptPage scrollToSubmitAndClickIt() {
+        WebElement submit = driver.findElement(SUBMIT);
+        js().executeScript("arguments[0].scrollIntoView({block: 'center'});", submit);
+        click(SUBMIT);
         return this;
     }
 
-    public String offerStatus() {
-        return textOf(By.id("offer-status"));
+    public String submittedMessage() {
+        return textOf(By.id("message"));
     }
 
-    public String valueReadByJavaScript() {
-        return (String) js().executeScript("return document.getElementById('readonly-code').value;");
+    public String readOnlyValueReadByJavaScript() {
+        return (String) js().executeScript("return document.querySelector(\"input[name='my-readonly']\").value;");
     }
 
     public String pageTitleReadByJavaScript() {

@@ -9,26 +9,26 @@ import org.junit.jupiter.api.Assertions;
 public class WindowSteps {
     private final TestContext context;
     private WindowsPage windows;
-    private String helpTitle;
+    private String newWindowHeading;
 
     public WindowSteps(TestContext context) {
         this.context = context;
     }
 
-    @When("the user opens help in a new tab")
-    public void theUserOpensHelpInANewTab() {
+    @When("the user follows the link into a new tab")
+    public void theUserFollowsTheLinkIntoANewTab() {
         windows = context.page(WindowsPage::new);
-        helpTitle = windows.openHelpAndReadTitle();
+        newWindowHeading = windows.openNewWindowAndReadHeading();
     }
 
     @Then("the new tab shows {string}")
     public void theNewTabShows(String expected) {
-        Assertions.assertEquals(expected, helpTitle);
+        Assertions.assertEquals(expected, newWindowHeading);
     }
 
     @Then("closing it returns to the page titled {string}")
     public void closingItReturnsToThePageTitled(String expected) {
-        Assertions.assertEquals(expected, windows.closeHelpAndReturn());
+        Assertions.assertEquals(expected, windows.closeNewWindowAndReturn());
     }
 
     @Then("opening a blank tab gives {int} open windows")

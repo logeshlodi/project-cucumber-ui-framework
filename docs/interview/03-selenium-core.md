@@ -42,7 +42,7 @@ Covers roadmap steps 4 to 6. Read with `04_locators/`, `05_assertions/`, `06_wai
 ## Real enterprise scenarios
 
 - A suite passes locally and fails on CI because CI machines are slower. The fix is explicit waits on the right condition, never longer sleeps.
-- A front-end team changes generated class names every build. The team agrees on `data-testid` attributes, exactly like `locators.html` shows.
+- A front-end team changes generated class names every build. The team agrees on `data-testid` attributes, the way the locators lesson finds Selenium's web form field by its custom `myprop` attribute.
 
 ## Common mistakes
 

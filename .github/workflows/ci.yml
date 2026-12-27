@@ -6,12 +6,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      run_ui:
-        description: Run the live OrangeHRM browser scenario (requires repository secrets)
-        required: false
-        default: false
-        type: boolean
+  # Weekly, so a change on a public practice site shows up even without a pull request.
+  schedule:
+    - cron: '30 3 * * 1'
 
 permissions:
   contents: read
@@ -80,8 +77,10 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Run the browser lessons in parallel against the bundled practice site
-        run: mvn --batch-mode --no-transfer-progress verify -Plab -Dcucumber.parallel=true -Dcucumber.threads=4
+      # The local copies of the live practice pages: fast, offline and the same in every run.
+      # The "Live sites" job below runs the same lessons on the real pages.
+      - name: Run the browser lessons in parallel against the local copies of the practice pages
+        run: mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local -Dcucumber.parallel=true -Dcucumber.threads=4
 
       - name: Upload lab reports
         if: always()
@@ -139,6 +138,7 @@ jobs:
       - name: Run the browser lessons on the Grid
         run: >-
           mvn --batch-mode --no-transfer-progress verify -Plab
+          -Dpractice.site=local
           -Dremote.url=http://localhost:4444
           -Dpractice.site.host=host.docker.internal
           "-Dcucumber.filter.tags=(@framework or @lab) and not @wip and not @local-browser"
@@ -154,15 +154,20 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-  ui:
-    name: Live browser scenario
+  live:
+    # Every browser scenario on its live site: the lessons on the-internet.herokuapp.com and
+    # www.selenium.dev/selenium/web/, and the OrangeHRM login on its public demo. Runs on pull
+    # requests, by hand and weekly, not on pushes to main: the sites are not ours.
+    name: Live sites (every browser scenario)
     needs: framework
-    if: github.event_name == 'workflow_dispatch' && inputs.run_ui
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       HEADLESS: 'true'
       SE_AVOID_STATS: 'true'
+      # Optional. Without these secrets the scenario uses the login that the OrangeHRM demo
+      # prints on its own login page (see config.properties).
       ORANGEHRM_USERNAME: ${{ secrets.ORANGEHRM_USERNAME }}
       ORANGEHRM_PASSWORD: ${{ secrets.ORANGEHRM_PASSWORD }}
 
@@ -177,19 +182,38 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Verify UI credentials are configured
+      - name: Say which OrangeHRM login is used
         run: |
-          test -n "${ORANGEHRM_USERNAME}"
-          test -n "${ORANGEHRM_PASSWORD}"
+          if [ -n "${ORANGEHRM_USERNAME}" ] && [ -n "${ORANGEHRM_PASSWORD}" ]; then
+            echo "OrangeHRM: using the ORANGEHRM_USERNAME / ORANGEHRM_PASSWORD repository secrets."
+          else
+            echo "OrangeHRM: no secrets set; using the public demo login printed on the demo's login page."
+          fi
 
-      - name: Run the live UI profile
-        run: mvn --batch-mode --no-transfer-progress verify -Pui
+      - name: Run every browser scenario on its live site
+        run: mvn --batch-mode --no-transfer-progress verify -Plive -Dpractice.site=live
 
-      - name: Upload live UI reports
+      - name: Write the scenario totals to the job summary
+        if: always()
+        run: |
+          report=target/cucumber/cucumber.xml
+          if [ -f "$report" ]; then
+            tests=$(grep -o 'tests="[0-9]*"' "$report" | head -1 | grep -o '[0-9]*')
+            failures=$(grep -o 'failures="[0-9]*"' "$report" | head -1 | grep -o '[0-9]*')
+            errors=$(grep -o 'errors="[0-9]*"' "$report" | head -1 | grep -o '[0-9]*')
+            skipped=$(grep -o 'skipped="[0-9]*"' "$report" | head -1 | grep -o '[0-9]*')
+            summary="Live sites: ${tests} scenarios, ${failures} failed, ${errors} errors, ${skipped} skipped"
+          else
+            summary="Live sites: no Cucumber report was written"
+          fi
+          echo "$summary"
+          echo "$summary" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload live reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: ui-cucumber-reports
+          name: live-cucumber-reports
           path: |
             target/cucumber/
             target/surefire-reports/

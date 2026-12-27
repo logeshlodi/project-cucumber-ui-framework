@@ -8,9 +8,17 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-/** Switching into an iframe by id, by name or by element, and back out again. */
+/**
+ * Switching into an iframe by id, by name or by element, and back out again.
+ *
+ * <p>Dec 2026: the frames are those of Selenium's iframes.html (id {@code iframe1}, name
+ * {@code iframe1-name}, holding a form with an {@code #email} field) and of the-internet's
+ * Nested Frames page ({@code frame-top} holding {@code frame-left}, {@code frame-middle} and
+ * {@code frame-right}, next to {@code frame-bottom}).
+ */
 public final class FramesPage extends BasePage {
-    private static final By EDITOR_FRAME = By.id("editor-frame");
+    private static final By FORM_FRAME = By.id("iframe1");
+    private static final By EMAIL = By.id("email");
     private final WebDriverWait wait;
 
     public FramesPage(WebDriver driver, Duration timeout, boolean highlight) {
@@ -18,31 +26,49 @@ public final class FramesPage extends BasePage {
         this.wait = new WebDriverWait(driver, timeout);
     }
 
-    public FramesPage switchToEditorFrameBy(String how) {
+    public FramesPage switchToFormFrameBy(String how) {
         switch (how.trim().toLowerCase(Locale.ROOT)) {
-            case "id" -> wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("editor-frame"));
-            case "name" -> wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("editor"));
-            case "element" -> wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(EDITOR_FRAME));
+            case "id" -> wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("iframe1"));
+            case "name" -> wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("iframe1-name"));
+            case "element" -> wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(FORM_FRAME));
             default -> throw new IllegalArgumentException("Switch to a frame by id, name or element, not '" + how + "'.");
         }
         return this;
     }
 
-    public String saveNote(String note) {
-        type(By.id("note"), note);
-        click(By.id("save-note"));
-        return textOf(By.id("saved-note"));
+    public FramesPage typeEmail(String email) {
+        type(EMAIL, email);
+        return this;
     }
 
-    public String nestedFrameText() {
-        wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(By.id("nested-frame")));
-        String text = textOf(By.id("nested-text"));
-        driver.switchTo().parentFrame();
-        return text;
+    public String emailValue() {
+        return visible(EMAIL).getDomProperty("value");
     }
 
-    public String mainPageTextAfterLeavingFrames() {
+    public String mainPageHeadingAfterLeavingFrames() {
         driver.switchTo().defaultContent();
-        return textOf(By.id("outer-text"));
+        return textOf(By.id("iframe_page_heading"));
+    }
+
+    /** Two switches: into frame-top, then into frame-middle inside it. */
+    public String middleFrameText() {
+        driver.switchTo().defaultContent();
+        wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("frame-top"));
+        wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("frame-middle"));
+        return textOf(By.id("content"));
+    }
+
+    /** parentFrame() goes up one level only: from frame-middle back to frame-top. */
+    public String leftFrameTextOneLevelUp() {
+        driver.switchTo().parentFrame();
+        wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("frame-left"));
+        return textOf(By.tagName("body"));
+    }
+
+    /** defaultContent() goes all the way back to the page itself, however deep the frames are. */
+    public String bottomFrameTextFromTheTop() {
+        driver.switchTo().defaultContent();
+        wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt("frame-bottom"));
+        return textOf(By.tagName("body"));
     }
 }

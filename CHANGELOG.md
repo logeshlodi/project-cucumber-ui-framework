@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 (December 2026): live practice sites
+
+- Every browser lesson now opens a live public practice page by default: the-internet.herokuapp.com (alerts, tables, dynamic loading, hovers, key presses, windows, nested frames, drop-down, login) and Selenium's own test pages at www.selenium.dev/selenium/web/ (web form, mouse interaction, iframes, shadow root, downloads). Each feature file says what moved and why.
+- `practice-site/` now holds copies of those live pages (`the-internet/`, `selenium/`) for `-Dpractice.site=local`; the fast CI jobs use them.
+- Lessons 06 and 14 moved from the OrangeHRM-style Timesheet and Directory pages to the-internet's Dynamic Loading and Dropdown pages, keeping what they teach.
+- The OrangeHRM scenario falls back to the demo's public login, so it runs without secrets.
+- New `live` profile and "Live sites" CI job: every browser scenario on its live site, on pull requests, weekly and by hand.
+
 ## 2.0.0 (December 2026)
 
 A full modernization that keeps the learning flow. See [migration notes](docs/MIGRATION_NOTES.md) and the [validation report](docs/VALIDATION_REPORT.md).

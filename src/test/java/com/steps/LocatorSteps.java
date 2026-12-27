@@ -21,9 +21,9 @@ public class LocatorSteps {
         located = context.page(LocatorsPage::new).find(LocatorType.from(type).by(value));
     }
 
-    @When("the user locates the input below the Email field with a relative locator")
-    public void theUserLocatesTheInputBelowTheEmailField() {
-        located = context.page(LocatorsPage::new).inputBelowEmail();
+    @When("the user locates the input below the Text input field with a relative locator")
+    public void theUserLocatesTheInputBelowTheTextInputField() {
+        located = context.page(LocatorsPage::new).inputBelowTextInput();
     }
 
     @Then("the located element has the {string} attribute {string}")

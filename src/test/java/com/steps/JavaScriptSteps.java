@@ -13,19 +13,19 @@ public class JavaScriptSteps {
         this.context = context;
     }
 
-    @When("the user scrolls the offer into view and claims it")
-    public void theUserScrollsTheOfferIntoViewAndClaimsIt() {
-        context.page(JavaScriptPage::new).scrollToOfferAndClaimIt();
+    @When("the user scrolls the Submit button into view and clicks it")
+    public void theUserScrollsTheSubmitButtonIntoViewAndClicksIt() {
+        context.page(JavaScriptPage::new).scrollToSubmitAndClickIt();
     }
 
-    @Then("the offer status is {string}")
-    public void theOfferStatusIs(String expected) {
-        Assertions.assertEquals(expected, context.page(JavaScriptPage::new).offerStatus());
+    @Then("the next page says {string}")
+    public void theNextPageSays(String expected) {
+        Assertions.assertEquals(expected, context.page(JavaScriptPage::new).submittedMessage());
     }
 
-    @Then("JavaScript reads the read-only code as {string}")
-    public void javascriptReadsTheReadOnlyCodeAs(String expected) {
-        Assertions.assertEquals(expected, context.page(JavaScriptPage::new).valueReadByJavaScript());
+    @Then("JavaScript reads the read-only field as {string}")
+    public void javascriptReadsTheReadOnlyFieldAs(String expected) {
+        Assertions.assertEquals(expected, context.page(JavaScriptPage::new).readOnlyValueReadByJavaScript());
     }
 
     @Then("JavaScript reads the page title as {string}")

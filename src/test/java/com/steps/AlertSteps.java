@@ -19,13 +19,13 @@ public class AlertSteps {
         alerts = context.page(AlertsPage::new).acceptAlert();
     }
 
-    @When("the user {word} the delete confirmation")
-    public void theUserAnswersTheDeleteConfirmation(String answer) {
+    @When("the user {word} the confirmation")
+    public void theUserAnswersTheConfirmation(String answer) {
         alerts = context.page(AlertsPage::new).answerConfirm("accepts".equals(answer));
     }
 
-    @When("the user answers the rename prompt with {string}")
-    public void theUserAnswersTheRenamePrompt(String name) {
+    @When("the user answers the prompt with {string}")
+    public void theUserAnswersThePrompt(String name) {
         alerts = context.page(AlertsPage::new).answerPrompt(name);
     }
 

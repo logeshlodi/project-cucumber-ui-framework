@@ -17,14 +17,14 @@ public class AssertionSteps {
         this.context = context;
     }
 
-    @Then("the profile card shows:")
-    public void theProfileCardShows(Map<String, String> expected) {
-        ProfilePage profile = context.page(ProfilePage::new);
+    @Then("the row for {string} shows:")
+    public void theRowShows(String lastName, Map<String, String> expected) {
+        ProfilePage person = context.page(ProfilePage::new);
         SoftAssertions.assertSoftly(softly -> {
-            softly.assertThat(profile.name()).as("name").isEqualTo(expected.get("name"));
-            softly.assertThat(profile.role()).as("role").isEqualTo(expected.get("role"));
-            softly.assertThat(profile.email()).as("email").isEqualTo(expected.get("email"));
-            softly.assertThat(profile.location()).as("location").isEqualTo(expected.get("location"));
+            softly.assertThat(person.field(lastName, "first-name")).as("first name").isEqualTo(expected.get("first name"));
+            softly.assertThat(person.field(lastName, "email")).as("email").isEqualTo(expected.get("email"));
+            softly.assertThat(person.field(lastName, "dues")).as("due").isEqualTo(expected.get("due"));
+            softly.assertThat(person.field(lastName, "web-site")).as("web site").isEqualTo(expected.get("web site"));
         });
     }
 }

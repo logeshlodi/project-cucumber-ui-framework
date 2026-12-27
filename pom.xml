@@ -192,18 +192,27 @@
     </build>
 
     <profiles>
-        <!-- Browser lessons against the bundled practice site: needs a local browser, no internet. -->
+        <!-- Browser lessons. They open the public practice sites (needs internet); add
+             -Dpractice.site=local to use the local copies of those pages instead (offline). -->
         <profile>
             <id>lab</id>
             <properties>
                 <cucumber.filter.tags>(@framework or @lab) and not @wip</cucumber.filter.tags>
             </properties>
         </profile>
-        <!-- Live OrangeHRM demo: needs internet and ORANGEHRM_USERNAME / ORANGEHRM_PASSWORD. -->
+        <!-- Live OrangeHRM demo: needs internet. Uses the demo's public login unless
+             ORANGEHRM_USERNAME / ORANGEHRM_PASSWORD are set. -->
         <profile>
             <id>ui</id>
             <properties>
                 <cucumber.filter.tags>@ui and not @wip</cucumber.filter.tags>
+            </properties>
+        </profile>
+        <!-- Every browser scenario on its live site: the lessons (@lab) and OrangeHRM (@ui). -->
+        <profile>
+            <id>live</id>
+            <properties>
+                <cucumber.filter.tags>(@lab or @ui) and not @wip</cucumber.filter.tags>
             </properties>
         </profile>
         <profile>
