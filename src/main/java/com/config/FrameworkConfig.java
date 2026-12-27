@@ -11,6 +11,7 @@ import java.util.Properties;
  * Immutable run configuration. Values come from config.properties and can be overridden by a
  * system property (-Dbrowser=firefox) or an environment variable (BROWSER=firefox). Secrets are
  * never stored in config.properties; they come only from the environment or an ignored .env.local.
+ * The OrangeHRM default login there is the public demo login the demo site prints for everyone.
  */
 public record FrameworkConfig(
         URI appUrl,
@@ -20,6 +21,7 @@ public record FrameworkConfig(
         boolean highlightElements,
         Optional<URI> remoteUrl,
         String practiceSiteHost,
+        PracticeSiteMode practiceSite,
         String username,
         String password,
         String openAiModel) {
@@ -36,14 +38,24 @@ public record FrameworkConfig(
                         .filter(url -> !url.isBlank())
                         .map(URI::create),
                 resolve(properties, "practice.site.host", "PRACTICE_SITE_HOST"),
-                LocalEnvironment.resolve("orangehrm.username", "ORANGEHRM_USERNAME", ""),
-                LocalEnvironment.resolve("orangehrm.password", "ORANGEHRM_PASSWORD", ""),
+                PracticeSiteMode.from(resolve(properties, "practice.site", "PRACTICE_SITE")),
+                // Dec 2026: falls back to the public demo login that the OrangeHRM demo prints on its
+                // login page, so the live scenario runs without repository secrets.
+                LocalEnvironment.resolve("orangehrm.username", "ORANGEHRM_USERNAME",
+                        properties.getProperty("orangehrm.demo.username", "")),
+                LocalEnvironment.resolve("orangehrm.password", "ORANGEHRM_PASSWORD",
+                        properties.getProperty("orangehrm.demo.password", "")),
                 resolve(properties, "openai.model", "OPENAI_MODEL"));
     }
 
     /** True when browsers should be created on a Selenium Grid instead of this machine. */
     public boolean isRemote() {
         return remoteUrl.isPresent();
+    }
+
+    /** True when lessons open the public practice sites instead of the local copies. */
+    public boolean usesLivePracticeSites() {
+        return practiceSite == PracticeSiteMode.LIVE;
     }
 
     public boolean hasUiCredentials() {

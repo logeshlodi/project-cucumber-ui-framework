@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/key_presses (the key names are the live page's: letters, SHIFT, CONTROL, ALT, ENTER...) (Dec 2026) for offline runs (-Dpractice.site=local). Same ids, names and texts as the live page, which the lessons open by default. -->
+  <div class="example">
+    <h3>Key Presses</h3>
+    <p>Key presses are often used to interact with a website (e.g., tab order, enter, escape, etc.). Press a key and see what you inputted.</p>
+    <form><input id="target" type="text"></form>
+    <p id="result" style="color:green"></p>
+  </div>
+  <script>
+    const names = { 8: 'BACK_SPACE', 9: 'TAB', 13: 'ENTER', 16: 'SHIFT', 17: 'CONTROL', 18: 'ALT', 27: 'ESCAPE', 32: 'SPACE' };
+    document.addEventListener('keydown', event => {
+      const code = event.which || event.keyCode;
+      const name = names[code] || ((code >= 48 && code <= 90) ? String.fromCharCode(code) : '');
+      document.getElementById('result').innerHTML = 'You entered: ' + name;
+    });
+  </script>
+</body>
+</html>

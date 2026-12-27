@@ -14,9 +14,9 @@ public class ActionSteps {
         this.context = context;
     }
 
-    @Then("hovering over the Settings menu reveals Log out")
-    public void hoveringOverTheSettingsMenuRevealsLogOut() {
-        Assertions.assertTrue(context.page(ActionsPage::new).hoverRevealsLogout());
+    @Then("hovering over the first avatar reveals {string}")
+    public void hoveringOverTheFirstAvatarReveals(String expected) {
+        Assertions.assertEquals(expected, context.page(ActionsPage::new).hoverFirstAvatarAndReadCaption());
     }
 
     @When("the user performs a {string}")
@@ -26,7 +26,7 @@ public class ActionSteps {
             case "double-click" -> page.doubleClickResult();
             case "right-click" -> page.rightClickResult();
             case "Shift+A shortcut" -> page.shiftAResult();
-            case "drag and drop" -> page.dragCardToDropZone();
+            case "drag and drop" -> page.dragAndDropResult();
             default -> throw new IllegalArgumentException("Unknown gesture: " + gesture);
         };
     }

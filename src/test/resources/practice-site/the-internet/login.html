@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/login. tomsmith / SuperSecretPassword! is the demo login the live page prints for everyone; here a script checks it instead of a server (Dec 2026) for offline runs (-Dpractice.site=local). Same ids, names and texts as the live page, which the lessons open by default. -->
+  <div id="flash-messages"></div>
+  <div class="example">
+    <h2>Login Page</h2>
+    <h4 class="subheader">This is where you can log into the secure area. Enter <em>tomsmith</em> for the username and <em>SuperSecretPassword!</em> for the password.</h4>
+    <form name="login" id="login" action="secure.html" method="get">
+      <div><label for="username">Username</label> <input type="text" name="username" id="username"></div>
+      <div><label for="password">Password</label> <input type="password" name="password" id="password"></div>
+      <button class="radius" type="submit"><i class="fa fa-2x fa-sign-in"> Login</i></button>
+    </form>
+  </div>
+  <script>
+    document.getElementById('login').addEventListener('submit', event => {
+      event.preventDefault();
+      const user = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const error = user !== 'tomsmith' ? 'Your username is invalid!'
+          : password !== 'SuperSecretPassword!' ? 'Your password is invalid!' : '';
+      if (!error) {
+        window.location.href = 'secure.html';
+        return;
+      }
+      document.getElementById('flash-messages').innerHTML =
+          '<div class="flash error" id="flash">' + error + '<a class="close" href="#">×</a></div>';
+    });
+  </script>
+</body>
+</html>

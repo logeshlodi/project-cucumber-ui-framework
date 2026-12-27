@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BasicMouseInterfaceTest</title>
+  <style>
+    #draggable { width: 60px; height: 60px; padding: 0.5em; margin: 10px; position: relative; border: 1px solid #999; background: #eee; cursor: move; }
+    #droppable { width: 75px; height: 75px; padding: 0.5em; margin: 10px; border: 1px solid #999; background: #ddd; }
+  </style>
+  <script>
+    function clickStatus(message) { document.getElementById('click-status').innerHTML = message; }
+    function moveStatus(message) { document.getElementById('move-status').innerHTML = message; }
+    function dropStatus(message) { document.getElementById('drop-status').innerHTML = message; }
+  </script>
+</head>
+<body>
+  <!-- Local copy of www.selenium.dev/selenium/web/mouse_interaction.html. The live page uses jQuery UI's draggable and droppable; this copy has a small script with the same result, so it needs no internet (Dec 2026), a test page the Selenium project keeps for its own documentation, for offline runs (-Dpractice.site=local). Same ids, names and texts as the live page, which the lessons open by default. -->
+  <h2>Mouse Clicks</h2>
+  <div>
+    <input type="text" id="clickable"
+      onfocus="clickStatus('focused')"
+      oncontextmenu="clickStatus('context-clicked')"
+      ondblclick="clickStatus('double-clicked')"
+      placeholder="Clickable"/>&nbsp;&nbsp;
+    <strong id="click-status">&nbsp;</strong>
+  </div>
+  <h2>Drag &amp; Drop</h2>
+  <strong id="drop-status">&nbsp;</strong>
+  <div id="draggable">Draggable</div>
+  <div id="droppable">Droppable</div>
+  <h2>Mouse Position</h2>
+  <div>
+    <input type="button" id="hover" onmouseleave="moveStatus('')" onmouseover="moveStatus('hovered')" value="Hoverable"/>
+    <strong id="move-status">&nbsp;</strong>
+  </div>
+  <script>
+    const draggable = document.getElementById('draggable');
+    const droppable = document.getElementById('droppable');
+    let start = null;
+    draggable.addEventListener('mousedown', event => {
+      start = { x: event.clientX, y: event.clientY, left: draggable.offsetLeft, top: draggable.offsetTop };
+      event.preventDefault();
+    });
+    document.addEventListener('mousemove', event => {
+      if (!start) { return; }
+      draggable.style.left = (event.clientX - start.x) + 'px';
+      draggable.style.top = (event.clientY - start.y) + 'px';
+    });
+    document.addEventListener('mouseup', event => {
+      if (!start) { return; }
+      start = null;
+      const box = droppable.getBoundingClientRect();
+      if (event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom) {
+        dropStatus('dropped');
+      }
+    });
+  </script>
+</body>
+</html>

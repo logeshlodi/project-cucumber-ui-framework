@@ -13,6 +13,9 @@ import org.openqa.selenium.support.ui.FluentWait;
  * File upload is plain {@code sendKeys} of an absolute path into an {@code input type=file}.
  * Downloads need the browser told where to save files (see DriverManager), and a wait for the
  * file to finish arriving on disk, not just to appear.
+ *
+ * <p>Dec 2026: the pages are Selenium's web form (file input {@code my-file}; the browser reports
+ * the chosen file as {@code C:\fakepath\<name>}) and its Downloads page (links "File 1", "File 2").
  */
 public final class FilesPage extends BasePage {
     private final Duration timeout;
@@ -22,14 +25,17 @@ public final class FilesPage extends BasePage {
         this.timeout = timeout;
     }
 
-    public String upload(Path file) {
-        driver.findElement(By.id("file-input")).sendKeys(file.toAbsolutePath().toString());
-        return textOf(By.id("uploaded-file"));
+    /** Chooses the file without submitting the form, and returns the file name the input now holds. */
+    public String chooseFile(Path file) {
+        By fileInput = By.cssSelector("input[type='file'][name='my-file']");
+        driver.findElement(fileInput).sendKeys(file.toAbsolutePath().toString());
+        String value = driver.findElement(fileInput).getDomProperty("value");
+        return value == null ? "" : value.substring(Math.max(value.lastIndexOf('\\'), value.lastIndexOf('/')) + 1);
     }
 
-    public Path download(Path downloadDirectory, String expectedFileName) {
+    public Path download(Path downloadDirectory, String expectedFileName, String linkText) {
         Path expected = downloadDirectory.resolve(expectedFileName);
-        click(By.id("download-link"));
+        click(By.linkText(linkText));
         return new FluentWait<>(expected)
                 .withTimeout(timeout)
                 .pollingEvery(Duration.ofMillis(250))

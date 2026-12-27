@@ -7,45 +7,55 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.interactions.Actions;
 
-/** Mouse and keyboard gestures through Selenium's {@link Actions} builder (a fluent API). */
+/**
+ * Mouse and keyboard gestures through Selenium's {@link Actions} builder (a fluent API).
+ *
+ * <p>Dec 2026: the locators are those of the live practice pages: the-internet's Hovers
+ * ({@code .figure}) and Key Presses ({@code #target}, {@code #result}) pages, and Selenium's
+ * mouse_interaction.html ({@code #clickable}, {@code #click-status}, {@code #draggable},
+ * {@code #droppable}, {@code #drop-status}).
+ */
 public final class ActionsPage extends BasePage {
-    private static final By MENU = By.id("menu");
-    private static final By LOGOUT = By.id("logout");
-    private static final By DOUBLE_CLICK = By.id("double-click-me");
-    private static final By RIGHT_CLICK = By.id("right-click-me");
-    private static final By SHORTCUT_BOX = By.id("shortcut-box");
-    private static final By CARD = By.id("draggable");
-    private static final By DROP_ZONE = By.id("drop-zone");
+    private static final By FIRST_AVATAR = By.cssSelector(".figure img");
+    private static final By FIRST_CAPTION = By.cssSelector(".figure .figcaption h5");
+    private static final By CLICKABLE = By.id("clickable");
+    private static final By CLICK_STATUS = By.id("click-status");
+    private static final By DRAGGABLE = By.id("draggable");
+    private static final By DROPPABLE = By.id("droppable");
+    private static final By DROP_STATUS = By.id("drop-status");
+    private static final By KEY_TARGET = By.id("target");
+    private static final By KEY_RESULT = By.id("result");
 
     public ActionsPage(WebDriver driver, Duration timeout, boolean highlight) {
         super(driver, timeout, highlight);
     }
 
-    public boolean hoverRevealsLogout() {
-        new Actions(driver).moveToElement(visible(MENU)).perform();
-        return visible(LOGOUT).isDisplayed();
+    /** The caption is hidden by CSS until the mouse is over the picture. */
+    public String hoverFirstAvatarAndReadCaption() {
+        new Actions(driver).moveToElement(visible(FIRST_AVATAR)).perform();
+        return textOf(FIRST_CAPTION);
     }
 
     public String doubleClickResult() {
-        new Actions(driver).doubleClick(visible(DOUBLE_CLICK)).perform();
-        return textOf(By.id("double-click-result"));
+        new Actions(driver).doubleClick(visible(CLICKABLE)).perform();
+        return textOf(CLICK_STATUS);
     }
 
     public String rightClickResult() {
-        new Actions(driver).contextClick(visible(RIGHT_CLICK)).perform();
-        return textOf(By.id("right-click-result"));
+        new Actions(driver).contextClick(visible(CLICKABLE)).perform();
+        return textOf(CLICK_STATUS);
     }
 
     public String shiftAResult() {
         new Actions(driver)
-                .click(visible(SHORTCUT_BOX))
+                .click(visible(KEY_TARGET))
                 .keyDown(Keys.SHIFT).sendKeys("a").keyUp(Keys.SHIFT)
                 .perform();
-        return textOf(By.id("shortcut-result"));
+        return textOf(KEY_RESULT);
     }
 
-    public String dragCardToDropZone() {
-        new Actions(driver).dragAndDrop(visible(CARD), visible(DROP_ZONE)).perform();
-        return textOf(DROP_ZONE);
+    public String dragAndDropResult() {
+        new Actions(driver).dragAndDrop(visible(DRAGGABLE), visible(DROPPABLE)).perform();
+        return textOf(DROP_STATUS);
     }
 }

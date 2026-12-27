@@ -8,7 +8,11 @@ import org.openqa.selenium.WindowType;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-/** Window handles: follow a link into a new tab, work there, then return to the original. */
+/**
+ * Window handles: follow a link into a new tab, work there, then return to the original.
+ * Dec 2026: the page is the-internet's Multiple Windows page; its "Click Here" link opens
+ * /windows/new, whose heading is "New Window".
+ */
 public final class WindowsPage extends BasePage {
     private final WebDriverWait wait;
     private String originalWindow;
@@ -18,19 +22,19 @@ public final class WindowsPage extends BasePage {
         this.wait = new WebDriverWait(driver, timeout);
     }
 
-    public String openHelpAndReadTitle() {
+    public String openNewWindowAndReadHeading() {
         originalWindow = driver.getWindowHandle();
-        click(By.id("open-help"));
+        click(By.linkText("Click Here"));
         wait.until(ExpectedConditions.numberOfWindowsToBe(2));
-        String helpWindow = driver.getWindowHandles().stream()
+        String newWindow = driver.getWindowHandles().stream()
                 .filter(handle -> !handle.equals(originalWindow))
                 .findFirst()
                 .orElseThrow();
-        driver.switchTo().window(helpWindow);
-        return textOf(By.id("help-title"));
+        driver.switchTo().window(newWindow);
+        return textOf(By.tagName("h3"));
     }
 
-    public String closeHelpAndReturn() {
+    public String closeNewWindowAndReturn() {
         driver.close();
         driver.switchTo().window(originalWindow);
         return driver.getTitle();

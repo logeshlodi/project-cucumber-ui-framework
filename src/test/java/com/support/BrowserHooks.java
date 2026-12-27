@@ -12,7 +12,8 @@ import org.openqa.selenium.TakesScreenshot;
 
 /**
  * Browser lifecycle hooks. Tag expressions decide which scenarios get a browser:
- * {@code @lab} uses the bundled practice site, {@code @ui} uses the live OrangeHRM demo.
+ * {@code @lab} lessons open the public practice sites (or, with {@code practice.site=local},
+ * the local copies served by {@link PracticeSite}); {@code @ui} uses the live OrangeHRM demo.
  * Scenarios tagged {@code @framework} never open a browser.
  */
 public class BrowserHooks {
@@ -24,14 +25,16 @@ public class BrowserHooks {
 
     @Before("@lab")
     public void startLabBrowser() {
-        context.usePracticeSite(PracticeSite.start(context.config().practiceSiteHost()));
+        if (!context.config().usesLivePracticeSites()) {
+            context.usePracticeSite(PracticeSite.start(context.config().practiceSiteHost()));
+        }
         DriverManager.start(context.config());
     }
 
     @Before("@ui")
     public void startLiveBrowser() {
         Assumptions.assumeTrue(context.config().hasUiCredentials(),
-                "Set ORANGEHRM_USERNAME and ORANGEHRM_PASSWORD before running -Pui.");
+                "Set ORANGEHRM_USERNAME and ORANGEHRM_PASSWORD, or keep the demo login in config.properties.");
         DriverManager.start(context.config());
     }
 
