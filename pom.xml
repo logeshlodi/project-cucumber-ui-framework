@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.logeshlodi.automation</groupId>
-    <artifactId>ui-automation-cucumber</artifactId>
+    <groupId>io.github.logeshlodi</groupId>
+    <artifactId>project-cucumber-ui-framework</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <name>UI Automation Cucumber Framework</name>
     <description>A modern Java, Selenium, Cucumber, and AI-assisted UI test automation framework.</description>
@@ -161,6 +161,11 @@
                 <version>${maven.surefire.plugin.version}</version>
                 <configuration>
                     <useModulePath>false</useModulePath>
+                    <!-- runner/CucumberRunner runs every feature. *Test.java keeps Surefire's usual unit-test pattern. -->
+                    <includes>
+                        <include>**/*Runner.java</include>
+                        <include>**/*Test.java</include>
+                    </includes>
                     <!-- Keeps the pretty formatter's check marks readable on every OS console. -->
                     <argLine>-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8</argLine>
                     <systemPropertyVariables>

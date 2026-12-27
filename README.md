@@ -1,6 +1,6 @@
 # UI Automation Cucumber Learning Lab
 
-[![CI](https://github.com/logeshlodi/ui_automation_cucumber/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/ui_automation_cucumber/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/project-cucumber-ui-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/project-cucumber-ui-framework/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-25-blue)
 ![Selenium](https://img.shields.io/badge/Selenium-4.55-green)
 ![Cucumber](https://img.shields.io/badge/Cucumber-8.1-brightgreen)
@@ -18,7 +18,7 @@ By working through this repository you will be able to:
 - run suites in parallel, across browsers and on Selenium Grid, and read the reports;
 - explain the trade-offs behind each choice in an interview.
 
-Start with the [learning roadmap](docs/LEARNING_ROADMAP.md).
+Start with the [learning roadmap](docs/learning-roadmap.md).
 
 ## Technology stack
 
@@ -53,7 +53,7 @@ flowchart LR
 
 - `FrameworkConfig` resolves settings: `-D` property, then environment variable, then `.env.local`, then `config.properties`.
 - `BrowserHooks` starts a browser only for `@lab` and `@ui` scenarios and attaches a screenshot when a step fails.
-- `PracticeSites` turns a lesson page name such as `the-internet/javascript_alerts` into its live address, or, with `-Dpractice.site=local`, into the local copy with the same path.
+- `PracticeSiteUrls` turns a lesson page name such as `the-internet/javascript_alerts` into its live address, or, with `-Dpractice.site=local`, into the local copy with the same path.
 
 ## Folder structure
 
@@ -64,18 +64,19 @@ flowchart LR
 ├── scripts/                      # rerun-failed.sh / .ps1
 ├── docker-compose.yml            # Selenium Grid: hub + Chrome, Firefox, Edge nodes
 └── src/
-    ├── main/java/com/
+    ├── main/java/io/github/logeshlodi/cucumberui/
     │   ├── ai/                   # Optional AI Gherkin drafting
     │   ├── config/               # FrameworkConfig, Browser, LocalEnvironment
-    │   ├── page_objects/         # BasePage, OrangeHRM pages, practice/ pages
-    │   ├── utilities/            # DropdownStrategy, LocatorType, JavaScriptActions
-    │   └── webdriver/manager/    # DriverManager (local or Grid, one browser per thread)
+    │   ├── driver/               # DriverManager (local or Grid, one browser per thread)
+    │   ├── pages/                # BasePage, OrangeHRM pages, practice/ pages
+    │   └── utilities/            # DropdownStrategy, LocatorType, JavaScriptUtils
     └── test/
-        ├── java/com/runner/      # RunCucumberTest (JUnit Platform suite)
-        ├── java/com/steps/       # Step definitions, one class per topic
-        ├── java/com/support/     # TestContext, BrowserHooks, PracticeSites, PracticeSite
+        ├── java/io/github/logeshlodi/cucumberui/
+        │   ├── runner/           # CucumberRunner (JUnit Platform suite)
+        │   ├── steps/            # Step definitions, one class per topic
+        │   └── support/          # TestContext, BrowserHooks, PracticeSiteUrls, PracticeSiteServer
         └── resources/
-            ├── features/         # 00_framework ... 24_live_orangehrm, ai/
+            ├── features/         # 00-framework ... 24-live-orangehrm, ai/
             ├── practice-site/    # Local copies of the live practice pages (the-internet/, selenium/)
             └── test-data/        # Files used by the upload lesson
 ```
@@ -86,13 +87,13 @@ flowchart LR
 - Chrome, Edge or Firefox for browser lessons, and internet access (or `-Dpractice.site=local`)
 - Docker Desktop, only for Selenium Grid
 
-Full instructions, IDE set-up (IntelliJ, Eclipse, VS Code) and troubleshooting are in [the setup guide](docs/SETUP.md).
+Full instructions, IDE set-up (IntelliJ, Eclipse, VS Code) and troubleshooting are in [the setup guide](docs/setup-and-troubleshooting.md).
 
 ## Quick start
 
 ```powershell
-git clone https://github.com/logeshlodi/ui_automation_cucumber.git
-cd ui_automation_cucumber
+git clone https://github.com/logeshlodi/project-cucumber-ui-framework.git
+cd project-cucumber-ui-framework
 mvn --batch-mode --no-transfer-progress verify          # offline framework checks
 mvn --batch-mode --no-transfer-progress verify -Plab    # every browser lesson, on the live practice sites
 mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # the same, offline
@@ -107,7 +108,7 @@ mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # t
 | Every browser scenario, lessons and OrangeHRM | `mvn verify -Plive` |
 | Watch it, with highlighting | `mvn verify -Plab -Dheadless=false -Dhighlight.elements=true` |
 | One topic by tag | `mvn verify -Plab -Dcucumber.filter.tags="@frames"` |
-| One feature file | `mvn verify -Plab -Dcucumber.features=classpath:features/08_frames/Frames.feature` |
+| One feature file | `mvn verify -Plab -Dcucumber.features=classpath:features/08-frames/frames.feature` |
 | Another browser | `mvn verify -Plab -Dbrowser=firefox` |
 | Parallel | `mvn verify -Plab -Dcucumber.parallel=true -Dcucumber.threads=4` |
 | Selenium Grid | `docker compose up -d` then `mvn verify -Plab -Dremote.url=http://localhost:4444` (add `-Dpractice.site=local -Dpractice.site.host=host.docker.internal` for the local copies) |
@@ -129,22 +130,22 @@ mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # t
 
 | # | Topic | Feature |
 | --- | --- | --- |
-| 00 | Configuration and Scenario Outlines (offline) | `00_framework/Framework_Configuration.feature` |
-| 04 | Locators, including relative locators | `04_locators/Locators.feature` |
-| 05 | Soft assertions | `05_assertions/Soft_Assertions.feature` |
-| 06 | Explicit waits | `06_waits/Dynamic_Loading.feature` |
-| 07 | Mouse and keyboard actions | `07_actions/Mouse_And_Keyboard_Actions.feature` |
-| 08 | Frames | `08_frames/Frames.feature` |
-| 09 | Windows and tabs | `09_windows/Windows_And_Tabs.feature` |
-| 10 | Alerts | `10_alerts/Alerts.feature` |
-| 11 | JavaScript execution | `11_javascript/JavaScript_Execution.feature` |
-| 12 | Shadow DOM | `12_shadow_dom/Shadow_DOM.feature` |
-| 13 | Tables | `13_tables/Tables.feature` |
-| 14 | Forms and drop-downs | `14_forms_dropdowns/Native_Dropdown.feature` |
-| 15 | Upload and download | `15_upload_download/Upload_And_Download.feature` |
-| 16 | Data-driven tests | `16_data_driven/Registration.feature` |
-| 24 | Live application, credentials from the environment | `24_live_orangehrm/OrangeHRM_Login.feature` |
-| AI | AI-assisted Gherkin drafting | `ai/Ai_Gherkin_Drafting.feature` |
+| 00 | Configuration and Scenario Outlines (offline) | `00-framework/framework-configuration.feature` |
+| 04 | Locators, including relative locators | `04-locators/locators.feature` |
+| 05 | Soft assertions | `05-assertions/soft-assertions.feature` |
+| 06 | Explicit waits | `06-waits/dynamic-loading.feature` |
+| 07 | Mouse and keyboard actions | `07-actions/mouse-and-keyboard-actions.feature` |
+| 08 | Frames | `08-frames/frames.feature` |
+| 09 | Windows and tabs | `09-windows/windows-and-tabs.feature` |
+| 10 | Alerts | `10-alerts/alerts.feature` |
+| 11 | JavaScript execution | `11-javascript/javascript-execution.feature` |
+| 12 | Shadow DOM | `12-shadow-dom/shadow-dom.feature` |
+| 13 | Tables | `13-tables/tables.feature` |
+| 14 | Forms and drop-downs | `14-forms-dropdowns/native-dropdown.feature` |
+| 15 | Upload and download | `15-upload-download/upload-and-download.feature` |
+| 16 | Data-driven tests | `16-data-driven/registration.feature` |
+| 24 | Live application, credentials from the environment | `24-live-orangehrm/orangehrm-login.feature` |
+| AI | AI-assisted Gherkin drafting | `ai/ai-gherkin-drafting.feature` |
 
 ### Where each lesson runs (checked December 2026)
 
@@ -213,27 +214,27 @@ Reports are uploaded as artifacts even when a job fails. The AI key is never giv
 - Visible reruns instead of silent retries.
 - Pinned versions with weekly Dependabot updates.
 
-More in [Enterprise perspective](docs/ENTERPRISE_PERSPECTIVE.md).
+More in [Enterprise notes](docs/enterprise-notes.md).
 
 ## Interview preparation
 
 Seven guides with beginner, intermediate and advanced questions, enterprise scenarios, common mistakes, trade-offs and official references:
 
-1. [Foundations](docs/interview/01-foundations.md)
-2. [Cucumber and BDD](docs/interview/02-cucumber-bdd.md)
-3. [Selenium core](docs/interview/03-selenium-core.md)
-4. [Browser interactions](docs/interview/04-browser-interactions.md)
-5. [Framework design](docs/interview/05-framework-design.md)
-6. [Execution, reporting and CI/CD](docs/interview/06-execution-ci.md)
-7. [AI-assisted testing](docs/interview/07-ai-assisted-testing.md)
+1. [Foundations](docs/interview-prep/01-foundations.md)
+2. [Cucumber and BDD](docs/interview-prep/02-cucumber-bdd.md)
+3. [Selenium core](docs/interview-prep/03-selenium-core.md)
+4. [Browser interactions](docs/interview-prep/04-browser-interactions.md)
+5. [Framework design](docs/interview-prep/05-framework-design.md)
+6. [Execution, reporting and CI/CD](docs/interview-prep/06-execution-ci.md)
+7. [AI-assisted testing](docs/interview-prep/07-ai-assisted-testing.md)
 
 ## Project documents
 
-- [Learning roadmap](docs/LEARNING_ROADMAP.md)
-- [Setup, execution and troubleshooting](docs/SETUP.md)
-- [Enterprise perspective](docs/ENTERPRISE_PERSPECTIVE.md)
-- [Validation report](docs/VALIDATION_REPORT.md)
-- [Migration notes](docs/MIGRATION_NOTES.md)
+- [Learning roadmap](docs/learning-roadmap.md)
+- [Setup, execution and troubleshooting](docs/setup-and-troubleshooting.md)
+- [Enterprise notes](docs/enterprise-notes.md)
+- [Validation report](docs/validation-report.md)
+- [Migration notes](docs/migration-notes.md)
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md) and [Security policy](SECURITY.md)
 
