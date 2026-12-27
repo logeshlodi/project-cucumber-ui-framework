@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Naming convention (shared by every learning repository): packages moved from `com.*` to `io.github.logeshlodi.cucumberui` (`pages` for `page_objects`, `driver` for `webdriver.manager`); `RunCucumberTest` is now `runner/CucumberRunner`, `JavaScriptActions` is `JavaScriptUtils`, `PracticeSite` and `PracticeSites` are `PracticeSiteServer` and `PracticeSiteUrls`; feature folders and files are kebab-case (`24-live-orangehrm/orangehrm-login.feature`); docs are lowercase kebab-case (`docs/learning-roadmap.md`, `docs/interview-prep/`); Maven coordinates are `io.github.logeshlodi:project-cucumber-ui-framework`. Behaviour, step text and the scenarios CI runs are unchanged. See the [migration notes](docs/migration-notes.md#naming-convention-december-2026).
+
 ## 2.1.0 (December 2026): live practice sites
 
 - Every browser lesson now opens a live public practice page by default: the-internet.herokuapp.com (alerts, tables, dynamic loading, hovers, key presses, windows, nested frames, drop-down, login) and Selenium's own test pages at www.selenium.dev/selenium/web/ (web form, mouse interaction, iframes, shadow root, downloads). Each feature file says what moved and why.
@@ -10,7 +14,7 @@
 
 ## 2.0.0 (December 2026)
 
-A full modernization that keeps the learning flow. See [migration notes](docs/MIGRATION_NOTES.md) and the [validation report](docs/VALIDATION_REPORT.md).
+A full modernization that keeps the learning flow. See [migration notes](docs/migration-notes.md) and the [validation report](docs/validation-report.md).
 
 ### Phase 4: documentation
 - README rewrite, learning roadmap, setup and troubleshooting guide, enterprise perspective, seven interview guides, validation report, migration notes.
