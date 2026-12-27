@@ -15,8 +15,8 @@ On Windows, set `JAVA_HOME` to the JDK folder and add `%JAVA_HOME%\bin` and Mave
 ## 2. Get the code and build it
 
 ```powershell
-git clone https://github.com/logeshlodi/ui_automation_cucumber.git
-cd ui_automation_cucumber
+git clone https://github.com/logeshlodi/project-cucumber-ui-framework.git
+cd project-cucumber-ui-framework
 mvn --batch-mode --no-transfer-progress verify
 ```
 

@@ -1,6 +1,6 @@
 # UI Automation Cucumber Learning Lab
 
-[![CI](https://github.com/logeshlodi/ui_automation_cucumber/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/ui_automation_cucumber/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/project-cucumber-ui-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/project-cucumber-ui-framework/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-25-blue)
 ![Selenium](https://img.shields.io/badge/Selenium-4.55-green)
 ![Cucumber](https://img.shields.io/badge/Cucumber-8.1-brightgreen)
@@ -92,8 +92,8 @@ Full instructions, IDE set-up (IntelliJ, Eclipse, VS Code) and troubleshooting a
 ## Quick start
 
 ```powershell
-git clone https://github.com/logeshlodi/ui_automation_cucumber.git
-cd ui_automation_cucumber
+git clone https://github.com/logeshlodi/project-cucumber-ui-framework.git
+cd project-cucumber-ui-framework
 mvn --batch-mode --no-transfer-progress verify          # offline framework checks
 mvn --batch-mode --no-transfer-progress verify -Plab    # every browser lesson, on the live practice sites
 mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # the same, offline
