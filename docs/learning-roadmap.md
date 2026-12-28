@@ -31,6 +31,7 @@ Work through the stages in order. Each step names where to look in this reposito
 | 25 | Best practices | [Enterprise notes](enterprise-notes.md) | All guides, "Best practices" sections |
 | 26 | Interview questions | [docs/interview-prep](interview-prep/) | |
 | 27 | Real-world scenarios | "Real enterprise scenarios" in each interview guide; `ai/ai-gherkin-drafting.feature` | [AI-assisted testing](interview-prep/07-ai-assisted-testing.md) |
+| 28 | Advanced Gherkin and Cucumber | `28-gherkin-advanced/checkout-rules.feature`, `CheckoutTypes`, `CheckoutSteps`: `Rule`, `@ParameterType`, `@DataTableType`, `@DocStringType`, `@BeforeAll`/`@AfterAll` (no browser) | [Cucumber and BDD](interview-prep/02-cucumber-bdd.md) |
 
 ## Suggested pace
 
