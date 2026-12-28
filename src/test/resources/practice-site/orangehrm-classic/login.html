@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OrangeHRM (classic) - Login</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- A small copy of the OrangeHRM 4 screens that the original 2022 scenarios used (log in,
+       Directory, Time). The OrangeHRM 4 demo is gone, so the copy keeps those flows runnable.
+       Any user name and password are accepted: this page checks nothing. -->
+  <h1>LOGIN Panel</h1>
+  <form id="frmLogin" action="dashboard.html" method="get">
+    <label for="txtUsername">Username</label>
+    <input id="txtUsername" name="txtUsername" type="text" autocomplete="off">
+    <label for="txtPassword">Password</label>
+    <input id="txtPassword" name="txtPassword" type="password" autocomplete="off">
+    <button id="btnLogin" type="submit">LOGIN</button>
+  </form>
+  <script>
+    // Send nothing in the address: only the page name.
+    document.getElementById('frmLogin').addEventListener('submit', event => {
+      event.preventDefault();
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

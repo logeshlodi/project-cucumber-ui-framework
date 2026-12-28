@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OrangeHRM (classic) - Directory</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <script src="menu.js"></script>
+  <h1 id="page-heading">Directory</h1>
+  <form id="directory-search" onsubmit="return false;">
+    <label for="searchDirectory_job_title">Job Title</label>
+    <select id="searchDirectory_job_title" name="searchDirectory[job_title]">
+      <option value="">-- Select --</option>
+      <option value="ceo">Chief Executive Officer</option>
+      <option value="cfo">Chief Financial Officer</option>
+      <option value="qa-lead">QA Lead</option>
+      <option value="sdet">Software Engineer in Test</option>
+    </select>
+    <button id="searchBtn" type="button">Search</button>
+  </form>
+
+  <ul id="results" aria-live="polite"></ul>
+  <p id="no-records" class="message warning" hidden>No Records Found</p>
+
+  <script>
+    const employees = [
+      { name: 'John Smith', jobTitle: 'ceo' },
+      { name: 'Linda Anderson', jobTitle: 'qa-lead' },
+      { name: 'Priya Raman', jobTitle: 'sdet' },
+      { name: 'Arun Kumar', jobTitle: 'sdet' }
+    ];
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const jobTitle = document.getElementById('searchDirectory_job_title').value;
+      const results = document.getElementById('results');
+      const empty = document.getElementById('no-records');
+      results.replaceChildren();
+      empty.hidden = true;
+
+      // Answer after a short delay, like a real search request, so tests must wait for it.
+      setTimeout(() => {
+        const matches = employees.filter(e => !jobTitle || e.jobTitle === jobTitle);
+        if (matches.length === 0) {
+          empty.hidden = false;
+          return;
+        }
+        for (const employee of matches) {
+          const card = document.createElement('li');
+          card.className = 'employee-card';
+          const name = document.createElement('b');
+          name.className = 'employee-name';
+          name.textContent = employee.name;
+          card.append(name);
+          results.append(card);
+        }
+      }, 400);
+    });
+  </script>
+</body>
+</html>

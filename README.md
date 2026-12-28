@@ -108,6 +108,7 @@ mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # t
 | Every browser scenario, lessons and OrangeHRM | `mvn verify -Plive` |
 | Watch it, with highlighting | `mvn verify -Plab -Dheadless=false -Dhighlight.elements=true` |
 | One topic by tag | `mvn verify -Plab -Dcucumber.filter.tags="@frames"` |
+| The original 2022 scenarios by their old tags | `mvn verify -Plab -Dcucumber.filter.tags="@GetCEOName or @timesheets"` (local copy of the OrangeHRM 4 screens, offline) |
 | One feature file | `mvn verify -Plab -Dcucumber.features=classpath:features/08-frames/frames.feature` |
 | Another browser | `mvn verify -Plab -Dbrowser=firefox` |
 | Parallel | `mvn verify -Plab -Dcucumber.parallel=true -Dcucumber.threads=4` |
@@ -133,7 +134,7 @@ mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # t
 | 00 | Configuration and Scenario Outlines (offline) | `00-framework/framework-configuration.feature` |
 | 04 | Locators, including relative locators | `04-locators/locators.feature` |
 | 05 | Soft assertions | `05-assertions/soft-assertions.feature` |
-| 06 | Explicit waits | `06-waits/dynamic-loading.feature` |
+| 06 | Explicit waits | `06-waits/dynamic-loading.feature`, `06-waits/pending-timesheet.feature` (original 2022 scenario) |
 | 07 | Mouse and keyboard actions | `07-actions/mouse-and-keyboard-actions.feature` |
 | 08 | Frames | `08-frames/frames.feature` |
 | 09 | Windows and tabs | `09-windows/windows-and-tabs.feature` |
@@ -141,10 +142,10 @@ mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # t
 | 11 | JavaScript execution | `11-javascript/javascript-execution.feature` |
 | 12 | Shadow DOM | `12-shadow-dom/shadow-dom.feature` |
 | 13 | Tables | `13-tables/tables.feature` |
-| 14 | Forms and drop-downs | `14-forms-dropdowns/native-dropdown.feature` |
+| 14 | Forms and drop-downs | `14-forms-dropdowns/native-dropdown.feature`, `14-forms-dropdowns/directory-search.feature` (original 2022 scenario) |
 | 15 | Upload and download | `15-upload-download/upload-and-download.feature` |
 | 16 | Data-driven tests | `16-data-driven/registration.feature` |
-| 24 | Live application, credentials from the environment | `24-live-orangehrm/orangehrm-login.feature` |
+| 24 | Live application, credentials from the environment | `24-live-orangehrm/orangehrm-login.feature`, `24-live-orangehrm/orangehrm-directory-and-time.feature` |
 | AI | AI-assisted Gherkin drafting | `ai/ai-gherkin-drafting.feature` |
 
 ### Where each lesson runs (checked December 2026)
@@ -153,7 +154,7 @@ mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # t
 | --- | --- | --- |
 | 04 | [Selenium web form](https://www.selenium.dev/selenium/web/web-form.html) | `practice-site/selenium/web-form.html` |
 | 05 | [the-internet Data Tables](https://the-internet.herokuapp.com/tables), table 2 | `practice-site/the-internet/tables.html` |
-| 06 | [the-internet Dynamic Loading 1](https://the-internet.herokuapp.com/dynamic_loading/1) and [2](https://the-internet.herokuapp.com/dynamic_loading/2) | `practice-site/the-internet/dynamic_loading/` |
+| 06 | [the-internet Dynamic Loading 1](https://the-internet.herokuapp.com/dynamic_loading/1) and [2](https://the-internet.herokuapp.com/dynamic_loading/2); the original timesheet scenario: none | `practice-site/the-internet/dynamic_loading/`; `practice-site/orangehrm-classic/` (always local) |
 | 07 | [the-internet Hovers](https://the-internet.herokuapp.com/hovers), [Key Presses](https://the-internet.herokuapp.com/key_presses), [Selenium mouse_interaction](https://www.selenium.dev/selenium/web/mouse_interaction.html) | `practice-site/the-internet/hovers.html`, `key_presses.html`, `practice-site/selenium/mouse_interaction.html` |
 | 08 | [Selenium iframes](https://www.selenium.dev/selenium/web/iframes.html), [the-internet Nested Frames](https://the-internet.herokuapp.com/nested_frames) | `practice-site/selenium/iframes.html`, `practice-site/the-internet/nested_frames.html` |
 | 09 | [the-internet Multiple Windows](https://the-internet.herokuapp.com/windows) | `practice-site/the-internet/windows.html` |
@@ -161,12 +162,12 @@ mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # t
 | 11 | [Selenium web form](https://www.selenium.dev/selenium/web/web-form.html) | `practice-site/selenium/web-form.html` |
 | 12 | [Selenium shadowRootPage](https://www.selenium.dev/selenium/web/shadowRootPage.html) | `practice-site/selenium/shadowRootPage.html` |
 | 13 | [the-internet Data Tables](https://the-internet.herokuapp.com/tables), table 1 | `practice-site/the-internet/tables.html` |
-| 14 | [the-internet Dropdown](https://the-internet.herokuapp.com/dropdown) | `practice-site/the-internet/dropdown.html` |
+| 14 | [the-internet Dropdown](https://the-internet.herokuapp.com/dropdown); the original CEO name scenario: none | `practice-site/the-internet/dropdown.html`; `practice-site/orangehrm-classic/` (always local) |
 | 15 | [Selenium web form](https://www.selenium.dev/selenium/web/web-form.html) (file chosen, not sent), [Selenium Downloads](https://www.selenium.dev/selenium/web/downloads/download.html) | `practice-site/selenium/web-form.html`, `practice-site/selenium/downloads/` |
 | 16 | [Selenium web form](https://www.selenium.dev/selenium/web/web-form.html), [the-internet Login Page](https://the-internet.herokuapp.com/login) | `practice-site/selenium/web-form.html`, `practice-site/the-internet/login.html` |
 | 24 | [OrangeHRM demo](https://opensource-demo.orangehrmlive.com/) | none: always live |
 
-Until December 2026 the lessons ran only on pages that existed in this repository. They now use these public practice pages, which their owners keep for exactly this purpose, and each feature file says what moved and why. Lessons 06 and 14 began as the original "Verify pending timesheet" and "Verify CEO name" OrangeHRM scenarios; OrangeHRM's demo data changes every day and its Job Title list is not a native `<select>`, so they now teach the same waits and `Select` strategies on the-internet's Dynamic Loading and Dropdown pages. Lesson 16's login rows use `tomsmith` / `SuperSecretPassword!`, and lesson 24 uses `Admin` / `admin123`: the demo logins those sites print on their own pages for everyone.
+Until December 2026 the lessons ran only on pages that existed in this repository. They now use these public practice pages, which their owners keep for exactly this purpose, and each feature file says what moved and why. Lessons 06 and 14 began as the original "Verify pending timesheet" and "Verify CEO name" OrangeHRM scenarios; OrangeHRM's demo data changes every day and its Job Title list is not a native `<select>`, so they now teach the same waits and `Select` strategies on the-internet's Dynamic Loading and Dropdown pages. The original scenarios themselves, with their 2022 steps and tags (`@GetCEOName`, `@timesheets`), are back too (`directory-search.feature`, `pending-timesheet.feature`): they log in, use the menu and search on a small local copy of the OrangeHRM 4 screens they were written for (`practice-site/orangehrm-classic/`, served locally in both modes), and `24-live-orangehrm/orangehrm-directory-and-time.feature` runs the same two flows on today's OrangeHRM demo. Lesson 16's login rows use `tomsmith` / `SuperSecretPassword!`, and lesson 24 uses `Admin` / `admin123`: the demo logins those sites print on their own pages for everyone.
 
 ## Reports
 
@@ -176,6 +177,7 @@ Until December 2026 the lessons ran only on pages that existed in this repositor
 | Allure | `target/allure-results/` | `mvn allure:report` (writes `target/site/allure-maven-plugin/index.html`) or `mvn allure:serve` |
 | JUnit XML, JSON | `target/cucumber/`, `target/surefire-reports/` | CI servers such as Jenkins or Azure DevOps |
 | Failed scenarios | `target/rerun.txt` | `scripts/rerun-failed.*` |
+| Step usage (which steps ran, how often, how long) | `target/cucumber/usage.txt` | A text editor |
 
 ## Configuration
 

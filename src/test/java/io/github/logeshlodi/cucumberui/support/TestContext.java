@@ -51,14 +51,16 @@ public class TestContext {
      * from ({@code the-internet/...} or {@code selenium/...}, see {@link PracticeSiteUrls}). With
      * {@code practice.site=live} (the default) that is the public page; with
      * {@code practice.site=local} it is the copy under src/test/resources/practice-site with the
-     * same path (".html" is added when the live address has no extension).
+     * same path (".html" is added when the live address has no extension). Pages of a local-only
+     * site ({@code orangehrm-classic/...}) always come from the local copy.
      */
     public URI practicePage(String path) {
-        if (configuration.usesLivePracticeSites()) {
+        if (configuration.usesLivePracticeSites() && !PracticeSiteUrls.isLocalOnly(path)) {
             return PracticeSiteUrls.live(path);
         }
         if (localPracticeSiteUrl == null) {
-            throw new IllegalStateException("The local practice site only runs for scenarios tagged @lab.");
+            throw new IllegalStateException("The local practice site only runs for scenarios tagged @lab"
+                    + " (with practice.site=local, or tagged @local-copy).");
         }
         return localPracticeSiteUrl.resolve(PracticeSiteUrls.localPath(path));
     }

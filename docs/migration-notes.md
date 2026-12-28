@@ -56,6 +56,22 @@ Folder, class and file names now follow the naming convention shared by every le
 | `docs/LEARNING_ROADMAP.md`, `SETUP.md`, `ENTERPRISE_PERSPECTIVE.md`, `MIGRATION_NOTES.md`, `VALIDATION_REPORT.md`, `docs/interview/` | `learning-roadmap.md`, `setup-and-troubleshooting.md`, `enterprise-notes.md`, `migration-notes.md`, `validation-report.md`, `docs/interview-prep/` | Update bookmarks |
 | Maven `com.logeshlodi.automation:ui-automation-cucumber` | `io.github.logeshlodi:project-cucumber-ui-framework` | None |
 
+## Restored from the old version (December 2026)
+
+A check of the 2022 framework (before November 2026) and the November 2026 version against `main` found these left out. They are back, in the current layout, and run in CI.
+
+| Old item | Now | Runs in |
+| --- | --- | --- |
+| `Verify_CEO_Name.feature` (`@GetCEOName`): log in, Directory from the menu, job title from the drop-down by text, Search, CEO name | `14-forms-dropdowns/directory-search.feature`, same steps and tag; the drop-down also by value and index, and an empty result | `lab` (local copy), Grid, Live sites |
+| `Verify_Pending_TimeSheet.feature` (`@timesheets`): log in, Time from the menu, employee name, View, "No Timesheets Found" | `06-waits/pending-timesheet.feature`, same steps and tag, plus an employee with a pending timesheet | `lab` (local copy), Grid, Live sites |
+| `LoginPage`, `HomePage`, `DirectoryPage`, `TimesheetPage` (OrangeHRM 4 locators such as `searchDirectory_job_title`, `searchBtn`, `//ul/li/b`, `Type for hints...`) | `pages/practice/ClassicHomePage`, `DirectoryPage`, `TimesheetPage` with the same locators, on `practice-site/orangehrm-classic/` | as above |
+| The same Directory and Time flows on the live OrangeHRM site | `24-live-orangehrm/orangehrm-directory-and-time.feature` on today's OrangeHRM 5 demo (`OrangeHrmMenuPage`, `OrangeHrmDirectoryPage`, `OrangeHrmTimesheetPage`) | `ui`, Live sites |
+| `TestRunner` plugin `usage` | `usage:target/cucumber/usage.txt` in `cucumber.properties` | every run |
+
+`orangehrm-classic/` pages have no live address (`PracticeSiteUrls.isLocalOnly`), so scenarios tagged `@local-copy` start the local practice server also when `practice.site=live`. The copy accepts any login and the steps type a placeholder user, not a real one.
+
+Still not carried over, on purpose: Extent Reports (see below), `publish = true` (it uploads the report to reports.cucumber.io), Opera and Chromium, the singleton page objects and `CommonUtils`, the demo login in `Constants`/`config.properties` (now a documented fallback), the two extra log4j2 `.properties` examples (`log4j2.xml` does the same job), and committed screenshots, logs and report output.
+
 ## Not carried over, on purpose
 
 - **Extent Reports:** Allure covers the same need with less configuration, and Cucumber's own HTML report needs nothing extra. Extent remains a valid choice; see the ExtentReports_WithPOM repository for that lesson.

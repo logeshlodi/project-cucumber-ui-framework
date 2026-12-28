@@ -23,9 +23,13 @@ public class BrowserHooks {
         this.context = context;
     }
 
+    /**
+     * Scenarios tagged {@code @local-copy} use pages that only exist in this repository (the
+     * original OrangeHRM 4 flows), so the local server starts for them in both modes.
+     */
     @Before("@lab")
-    public void startLabBrowser() {
-        if (!context.config().usesLivePracticeSites()) {
+    public void startLabBrowser(Scenario scenario) {
+        if (!context.config().usesLivePracticeSites() || scenario.getSourceTagNames().contains("@local-copy")) {
             context.usePracticeSite(PracticeSiteServer.start(context.config().practiceSiteHost()));
         }
         DriverManager.start(context.config());
