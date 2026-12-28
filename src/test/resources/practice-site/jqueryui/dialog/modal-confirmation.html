@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery UI Dialog - Modal confirmation</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .ui-widget-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .3); z-index: 100; }
+    .ui-dialog { position: fixed; top: 30%; left: 30%; width: 400px; background: #fff; border: 1px solid #999; z-index: 101; }
+    .ui-dialog-titlebar { background: #ddd; padding: .4rem .8rem; }
+    .ui-dialog-content, .ui-dialog-buttonpane { padding: .8rem; }
+  </style>
+</head>
+<body>
+  <!-- Local copy of jqueryui.com/resources/demos/dialog/modal-confirmation.html (Dec 2026) for offline runs (-Dpractice.site=local): the same dialog, title, text and buttons, with the overlay that keeps the page behind it out of reach. Plain JavaScript. -->
+  <p>Sed vel diam id libero rutrum convallis. Donec aliquet leo vel magna.</p>
+  <div class="ui-widget-overlay"></div>
+  <div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="ui-id-1">
+    <div class="ui-dialog-titlebar"><span id="ui-id-1" class="ui-dialog-title">Empty the recycle bin?</span></div>
+    <div id="dialog-confirm" class="ui-dialog-content"><p>These items will be permanently deleted and cannot be recovered. Are you sure?</p></div>
+    <div class="ui-dialog-buttonpane"><div class="ui-dialog-buttonset"><button type="button">Delete all items</button><button type="button">Cancel</button></div></div>
+  </div>
+  <script>
+    document.querySelectorAll('.ui-dialog-buttonset button').forEach((button) => button.addEventListener('click', () => {
+      document.querySelector('.ui-dialog').style.display = 'none';
+      document.querySelector('.ui-widget-overlay').style.display = 'none';
+    }));
+  </script>
+</body>
+</html>

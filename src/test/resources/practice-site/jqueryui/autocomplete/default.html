@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery UI Autocomplete - Default functionality</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <!-- Local copy of jqueryui.com/resources/demos/autocomplete/default.html (Dec 2026) for offline runs (-Dpractice.site=local). Plain JavaScript with the same word list, the same #tags field and the same ul.ui-autocomplete list of li > div.ui-menu-item-wrapper suggestions as jQuery UI. -->
+  <div class="ui-widget">
+    <label for="tags">Tags: </label>
+    <input id="tags" autocomplete="off">
+  </div>
+  <ul class="ui-menu ui-widget ui-autocomplete" style="display: none;"></ul>
+  <script>
+    const availableTags = ['ActionScript', 'AppleScript', 'Asp', 'BASIC', 'C', 'C++', 'Clojure', 'COBOL', 'ColdFusion',
+      'Erlang', 'Fortran', 'Groovy', 'Haskell', 'Java', 'JavaScript', 'Lisp', 'Perl', 'PHP', 'Python', 'Ruby', 'Scala', 'Scheme'];
+    const field = document.getElementById('tags');
+    const menu = document.querySelector('.ui-autocomplete');
+    field.addEventListener('input', () => {
+      const typed = field.value.toLowerCase();
+      menu.innerHTML = '';
+      for (const tag of availableTags.filter((t) => typed && t.toLowerCase().includes(typed))) {
+        const item = document.createElement('li');
+        item.className = 'ui-menu-item';
+        item.innerHTML = '<div class="ui-menu-item-wrapper"></div>';
+        item.firstChild.textContent = tag;
+        item.addEventListener('click', () => { field.value = tag; menu.style.display = 'none'; });
+        menu.append(item);
+      }
+      menu.style.display = menu.children.length ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>

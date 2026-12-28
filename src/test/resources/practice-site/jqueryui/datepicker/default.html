@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery UI Datepicker - Default functionality</title>
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <!-- Local copy of jqueryui.com/resources/demos/datepicker/default.html (Dec 2026) for offline runs (-Dpractice.site=local). Plain JavaScript with the same ids and classes as jQuery UI's calendar: a click on the field shows #ui-datepicker-div with a table.ui-datepicker-calendar of day links, and the chosen day goes into the field as mm/dd/yyyy. -->
+  <p>Date: <input type="text" id="datepicker" autocomplete="off"></p>
+  <div id="ui-datepicker-div" style="display: none;"></div>
+  <script>
+    const field = document.getElementById('datepicker');
+    const picker = document.getElementById('ui-datepicker-div');
+    field.addEventListener('click', () => {
+      const today = new Date();
+      const year = today.getFullYear(), month = today.getMonth();
+      const days = new Date(year, month + 1, 0).getDate();
+      let html = '<table class="ui-datepicker-calendar"><tbody><tr>';
+      for (let day = 1; day <= days; day++) {
+        html += '<td><a class="ui-state-default" href="#">' + day + '</a></td>';
+        if (day % 7 === 0) html += '</tr><tr>';
+      }
+      picker.innerHTML = html + '</tr></tbody></table>';
+      picker.style.display = 'block';
+      picker.querySelectorAll('a').forEach((link) => link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const pad = (n) => String(n).padStart(2, '0');
+        field.value = pad(month + 1) + '/' + pad(link.textContent) + '/' + year;
+        picker.style.display = 'none';
+      }));
+    });
+  </script>
+</body>
+</html>

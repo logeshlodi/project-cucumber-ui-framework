@@ -22,7 +22,9 @@ import java.util.Set;
 public final class PracticeSiteUrls {
     private static final Map<String, URI> LIVE_ROOTS = Map.of(
             "the-internet", URI.create("https://the-internet.herokuapp.com/"),
-            "selenium", URI.create("https://www.selenium.dev/selenium/web/"));
+            "selenium", URI.create("https://www.selenium.dev/selenium/web/"),
+            // Dec 2026: jQuery UI's own demo pages, for the widgets lesson (19).
+            "jqueryui", URI.create("https://jqueryui.com/resources/demos/"));
     private static final Set<String> LOCAL_ONLY_SITES = Set.of("orangehrm-classic");
 
     private PracticeSiteUrls() {

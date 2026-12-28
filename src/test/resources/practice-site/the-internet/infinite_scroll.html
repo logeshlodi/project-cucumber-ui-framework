@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>.jscroll-added { margin-bottom: 2rem; }</style>
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/infinite_scroll (Dec 2026) for offline runs (-Dpractice.site=local): new .jscroll-added paragraphs are added when the page is scrolled near its end. -->
+  <div class="example">
+    <h3>Infinite Scroll</h3>
+    <div class="scroll"><div class="jscroll-inner"></div></div>
+  </div>
+  <script>
+    const inner = document.querySelector('.jscroll-inner');
+    let count = 0;
+    function addParagraph() {
+      count += 1;
+      const div = document.createElement('div');
+      div.className = 'jscroll-added';
+      div.textContent = `Paragraph ${count}. ` + 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '.repeat(30);
+      inner.append(div);
+    }
+    function fill() { while (document.body.scrollHeight <= innerHeight + 50) addParagraph(); }
+    fill();
+    addEventListener('scroll', () => {
+      if (innerHeight + scrollY >= document.body.scrollHeight - 100) setTimeout(addParagraph, 200);
+    });
+  </script>
+</body>
+</html>

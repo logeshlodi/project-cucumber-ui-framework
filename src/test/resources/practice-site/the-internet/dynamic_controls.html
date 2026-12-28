@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/dynamic_controls (Dec 2026) for offline runs (-Dpractice.site=local): each button changes the page a few seconds after the click, with the same markup and messages as the live page. -->
+  <div class="example">
+    <h4>Dynamic Controls</h4>
+    <h4 class="subheader">Remove/add</h4>
+    <form id="checkbox-example">
+      <div id="checkbox"><input type="checkbox" label="blah"> A checkbox</div>
+      <button autocomplete="off" type="button" onclick="swapCheckbox()">Remove</button>
+    </form>
+    <hr>
+    <h4 class="subheader">Enable/disable</h4>
+    <form id="input-example">
+      <input type="text" disabled style="width: 30%;">
+      <button autocomplete="off" type="button" onclick="swapInput()">Enable</button>
+    </form>
+  </div>
+  <script>
+    function clearMessage() { document.getElementById('message')?.remove(); }
+    function message(button, text) {
+      const p = document.createElement('p');
+      p.id = 'message';
+      p.textContent = text;
+      button.after(p);
+    }
+    function swapCheckbox() {
+      const button = document.querySelector('#checkbox-example button');
+      button.disabled = true;
+      clearMessage();
+      setTimeout(() => {
+        document.getElementById('checkbox').remove();
+        button.textContent = 'Add';
+        message(button, "It's gone!");
+        button.disabled = false;
+      }, 2000);
+    }
+    function swapInput() {
+      const button = document.querySelector('#input-example button');
+      button.disabled = true;
+      clearMessage();
+      setTimeout(() => {
+        document.querySelector('#input-example input').disabled = false;
+        message(button, "It's enabled!");
+        button.textContent = 'Disable';
+        button.disabled = false;
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
