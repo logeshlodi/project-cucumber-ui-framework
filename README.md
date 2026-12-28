@@ -146,6 +146,7 @@ mvn --batch-mode --no-transfer-progress verify -Plab -Dpractice.site=local   # t
 | 15 | Upload and download | `15-upload-download/upload-and-download.feature` |
 | 16 | Data-driven tests | `16-data-driven/registration.feature` |
 | 24 | Live application, credentials from the environment | `24-live-orangehrm/orangehrm-login.feature`, `24-live-orangehrm/orangehrm-directory-and-time.feature` |
+| 28 | Advanced Gherkin: Rule, custom parameter, data table and doc string types, run-once hooks | `28-gherkin-advanced/checkout-rules.feature` (no browser) |
 | AI | AI-assisted Gherkin drafting | `ai/ai-gherkin-drafting.feature` |
 
 ### Where each lesson runs (checked December 2026)

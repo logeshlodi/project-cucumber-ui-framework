@@ -44,6 +44,15 @@ Covers roadmap steps 3 and 16. Read with `00-framework/`, `14-forms-dropdowns/`,
 - Product owners review feature files in pull requests; a scenario that reads like a click script gets rewritten in business terms before merge.
 - A nightly suite has 600 scenarios. Tags split it into `@smoke` for every commit and the full set nightly, run in parallel on a Grid.
 
+## Advanced Gherkin and Cucumber (lesson 28)
+
+- *What is a `Rule`?* A Gherkin keyword (Gherkin 6+) that groups the scenarios for one business rule under a feature. It reads like a heading in the report and can have its own `Background`.
+- *What is a custom parameter type?* `@ParameterType` adds a placeholder such as `{money}` to Cucumber expressions: a regular expression says what matches, and a method turns the text into an object. `checkout-rules.feature` reads `₹1,499.00` straight into a `BigDecimal`.
+- *How do you turn a data table into objects?* A `@DataTableType` method maps one row (header to cell) to an object; the step then takes `List<OrderLine>`.
+- *And a doc string?* `@DocStringType(contentType = "payment")` turns a `"""payment` block into an object.
+- *`@BeforeAll` vs `@Before`?* `@BeforeAll` and `@AfterAll` run once per run, must be static and take no tag filter; `@Before` runs per scenario and can be limited by tag.
+- *Why does `{brand}` not match "Diners"?* A parameter type with a fixed list only matches those words, so a step with an unknown value falls to another step definition (here `{string}`) or is undefined. That is a feature: wrong data fails early.
+
 ## Common mistakes
 
 - Asserting nothing in a Then step. The original "Verify CEO name" step only logged a match and passed whatever the page showed.
