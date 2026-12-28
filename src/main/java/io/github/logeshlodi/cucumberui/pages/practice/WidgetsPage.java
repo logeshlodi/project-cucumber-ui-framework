@@ -53,9 +53,15 @@ public final class WidgetsPage extends BasePage {
         return visible(menuItem(item)).isDisplayed();
     }
 
-    public String hoverForTooltip(By target) {
+    public WidgetsPage hoverOver(By target) {
         new Actions(driver).moveToElement(visible(target)).perform();
-        return textOf(By.cssSelector(".ui-tooltip"));
+        return this;
+    }
+
+    /** The mouse may cross another element with a tooltip on its way, so wait for the one with this text. */
+    public boolean tooltipIsShown(String text) {
+        return wait.until(d -> d.findElements(By.cssSelector(".ui-tooltip")).stream()
+                .anyMatch(tip -> tip.isDisplayed() && tip.getText().strip().equals(text)));
     }
 
     public String dialogTitle() {

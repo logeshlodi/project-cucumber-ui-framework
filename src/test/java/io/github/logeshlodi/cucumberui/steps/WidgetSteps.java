@@ -58,12 +58,12 @@ public class WidgetSteps {
 
     @When("the user hovers over the age field")
     public void theUserHoversOverTheAgeField() {
-        result = page().hoverForTooltip(By.id("age"));
+        page().hoverOver(By.id("age"));
     }
 
     @Then("the tooltip says {string}")
     public void theTooltipSays(String expected) {
-        Assertions.assertEquals(expected, result);
+        Assertions.assertTrue(page().tooltipIsShown(expected), "no tooltip says: " + expected);
     }
 
     @Then("a modal dialog titled {string} covers the page")
