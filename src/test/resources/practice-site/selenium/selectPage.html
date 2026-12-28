@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Multiple Selection test page</title>
+</head>
+<body>
+  <!-- Local copy of www.selenium.dev/selenium/web/selectPage.html (Dec 2026) for offline runs (-Dpractice.site=local), the two selects the lessons use. Same ids and texts as the live page, which the lessons open by default. -->
+  <select id="selectWithoutMultiple">
+    <option value="one">one</option>
+    <option value="two">two</option>
+  </select>
+
+  <select id="selectWithMultipleEqualsMultiple" multiple="multiple">
+    <option selected="selected" label="emmental">Emmental</option>
+    <option label="roquefort">Roquefort</option>
+    <option label="parmigiano">Parmigiano</option>
+    <option label="cheddar">Cheddar</option>
+  </select>
+</body>
+</html>

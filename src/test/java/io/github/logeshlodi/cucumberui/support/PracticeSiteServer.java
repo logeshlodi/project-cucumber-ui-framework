@@ -1,5 +1,7 @@
 package io.github.logeshlodi.cucumberui.support;
 
+import com.sun.net.httpserver.BasicAuthenticator;
+import com.sun.net.httpserver.HttpContext;
 import com.sun.net.httpserver.HttpServer;
 import com.sun.net.httpserver.SimpleFileServer;
 import java.net.InetAddress;
@@ -7,6 +9,7 @@ import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 
 /**
@@ -37,6 +40,7 @@ public final class PracticeSiteServer {
                     address,
                     siteRoot(),
                     SimpleFileServer.OutputLevel.NONE);
+            addBasicAuthPage(server);
             server.start();
         }
         return URI.create("http://%s:%d/".formatted(advertisedHost, server.getAddress().getPort()));
@@ -47,6 +51,31 @@ public final class PracticeSiteServer {
             server.stop(0);
             server = null;
         }
+    }
+
+    /**
+     * Dec 2026: the local copy of the-internet's Basic Auth page (lesson 20). A file cannot ask for
+     * a login, so this one page is served by code behind HTTP Basic auth, with the login the live
+     * page documents for everyone (admin/admin).
+     */
+    private static void addBasicAuthPage(HttpServer httpServer) {
+        HttpContext page = httpServer.createContext("/the-internet/basic_auth.html", exchange -> {
+            byte[] body = ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>The Internet</title></head>"
+                    + "<body><div class=\"example\"><h3>Basic Auth</h3>"
+                    + "<p>Congratulations! You must have the proper credentials.</p></div></body></html>")
+                    .getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+            exchange.sendResponseHeaders(200, body.length);
+            try (var out = exchange.getResponseBody()) {
+                out.write(body);
+            }
+        });
+        page.setAuthenticator(new BasicAuthenticator("practice") {
+            @Override
+            public boolean checkCredentials(String user, String password) {
+                return "admin".equals(user) && "admin".equals(password);
+            }
+        });
     }
 
     private static Path siteRoot() {

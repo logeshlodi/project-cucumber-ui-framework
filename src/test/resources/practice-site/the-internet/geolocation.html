@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/geolocation (Dec 2026) for offline runs (-Dpractice.site=local). Same ids, names and texts as the live page, which the lessons open by default. -->
+  <div class="example">
+    <h3>Geolocation</h3>
+    <p id="demo">Click the button to get your current latitude and longitude</p>
+    <button onclick="getLocation()">Where am I?</button>
+  </div>
+  <script>
+    const x = document.getElementById('demo');
+    function getLocation() { navigator.geolocation.getCurrentPosition(showPosition); }
+    function showPosition(position) {
+      x.innerHTML = "Latitude: <div id='lat-value'>" + position.coords.latitude
+        + "</div><br>Longitude: <div id='long-value'>" + position.coords.longitude + "</div>";
+    }
+  </script>
+</body>
+</html>

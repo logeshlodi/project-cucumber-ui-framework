@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery UI Menu - Default functionality</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    #menu, #menu ul { list-style: none; margin: 0; padding: 0; width: 150px; border: 1px solid #999; background: #fff; }
+    #menu li { position: relative; }
+    #menu div { padding: .2rem .6rem; cursor: pointer; }
+    #menu ul { position: absolute; left: 150px; top: 0; }
+  </style>
+</head>
+<body>
+  <!-- Local copy of jqueryui.com/resources/demos/menu/default.html (Dec 2026) for offline runs (-Dpractice.site=local). Like jQuery UI, a submenu opens when the mouse moves over its parent item (mouseenter, not CSS :hover). Plain JavaScript. -->
+  <ul id="menu" role="menu">
+    <li><div role="menuitem">Books</div></li>
+    <li><div role="menuitem">Clothing</div></li>
+    <li><div role="menuitem" aria-haspopup="true">Electronics</div>
+      <ul role="menu" style="display: none;">
+        <li><div role="menuitem">Car Hifi</div></li>
+        <li><div role="menuitem">Utilities</div></li>
+      </ul>
+    </li>
+    <li><div role="menuitem">Movies</div></li>
+    <li><div role="menuitem" aria-haspopup="true">Music</div>
+      <ul role="menu" style="display: none;">
+        <li><div role="menuitem">Rock</div></li>
+        <li><div role="menuitem">Jazz</div></li>
+        <li><div role="menuitem">Pop</div></li>
+      </ul>
+    </li>
+  </ul>
+  <script>
+    document.querySelectorAll('#menu > li').forEach((item) => {
+      const submenu = item.querySelector('ul');
+      if (!submenu) return;
+      item.addEventListener('mouseenter', () => { submenu.style.display = 'block'; });
+      item.addEventListener('mouseleave', () => { submenu.style.display = 'none'; });
+    });
+  </script>
+</body>
+</html>
