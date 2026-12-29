@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Interview notes (December 29, 2026)
+
+- `docs/interview-prep/00-how-to-explain-this-repo.md`: a starting guide with a two-minute answer that walks through the config, driver, page, step, hook, reporting and CI layers, design choices, one problem solved, follow-up questions and improvements. Linked first from the README's Interview preparation list.
+
 - Lessons 17 to 21, for every common control, in the framework's own pattern (feature, step class, page object, local copy of each live page): `17-more-form-fields` (password, text area, datalist, colour, date, range, disabled and read-only inputs, a multiple select; `FormFieldsPage`), `18-dynamic-content` (a control removed or enabled later, a modal that opens by itself, endless scroll; `DynamicContentPage`), `19-widgets` (jQuery UI date picker, autocomplete, select menu, submenu, tooltip, modal dialog; `WidgetsPage`, new `jqueryui` site in `PracticeSiteUrls`), `20-page-health` (broken images, link status codes, location, HTTP Basic auth; `PageHealthPage`, and `PracticeSiteServer` serves the local Basic Auth page behind admin/admin), `21-browser-state` (cookies, local storage, screenshots attached to the report; `BrowserStatePage`). All tagged `@lab`: the lab jobs run them on the local copies in Chrome, Firefox, Edge and on the Grid, and the Live sites job on the real pages.
 
 - Lesson 28, `28-gherkin-advanced/checkout-rules.feature` (tags `@framework @gherkin`, no browser, runs in the default build): `Rule` groups, `@ParameterType` for rupee amounts and card brands, `@DataTableType` and `@DocStringType` turning tables and doc strings into records, and run-once `@BeforeAll`/`@AfterAll` hooks, in `CheckoutTypes` and `CheckoutSteps`. Seven scenarios. Topics drawn from the bookmarked Cucumber tutorials (Arulprasath36/cucumber_tutorials, amuthansakthivel/CucumberJavaProject); the scenarios are new.

@@ -231,7 +231,7 @@ More in [Enterprise notes](docs/enterprise-notes.md).
 
 ## Interview preparation
 
-Seven guides with beginner, intermediate and advanced questions, enterprise scenarios, common mistakes, trade-offs and official references:
+Seven guides with beginner, intermediate and advanced questions, enterprise scenarios, common mistakes, trade-offs and official references. Start with [How to explain this repo in an interview](docs/interview-prep/00-how-to-explain-this-repo.md): a two-minute walkthrough of the framework's layers, design choices, one problem solved and follow-up questions.
 
 1. [Foundations](docs/interview-prep/01-foundations.md)
 2. [Cucumber and BDD](docs/interview-prep/02-cucumber-bdd.md)
